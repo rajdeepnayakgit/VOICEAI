@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VOICEAI — a multilingual business AI call agent demo.">
+  <title>VOICEAI | Business AI Call Agent</title>
+  <style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#edf1ff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}.app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}.sidebar{background:#101a30;border-right:1px solid #293653;padding:20px 13px}.logo{font-size:21px;font-weight:900;letter-spacing:-1px;margin:8px 7px 28px}.logo span{color:#9887ff}.nav{display:block;width:100%;text-align:left;border:0;background:transparent;color:#a6b4ce;border-radius:8px;padding:11px;font-size:13px;margin:3px 0}.nav.active,.nav:hover{background:#273452;color:white}.sidebar-foot{font-size:11px;color:#71819e;margin:28px 8px}.main{padding:26px;min-width:0;max-width:1500px;width:100%;margin:auto}.header,.card-heading,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.header{margin-bottom:24px}.header h1{font-size:25px;margin:5px 0}.eyebrow,.muted{color:#9aa9c4;font-size:11px}.eyebrow{letter-spacing:1px}.status,.tag{display:inline-block;border-radius:20px;padding:6px 9px;background:#153c35;color:#9be2c2;font-size:10px;white-space:nowrap}.card{background:#141f36;border:1px solid #2b3956;border-radius:12px;padding:17px;margin-bottom:14px;min-width:0}.card h2{font-size:14px;margin:0 0 12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:14px}.label{font-size:11px;color:#a7b5ce;margin:0}.number{font-size:26px;font-weight:800;margin-top:8px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}.btn{border:0;background:#7968ef;color:white;padding:10px 13px;border-radius:8px;font-size:12px;font-weight:700}.btn:hover{filter:brightness(1.12)}.btn.green{background:#168969}.btn.secondary{background:#293753;color:white}.full{width:100%;margin-top:8px}.field{width:100%;padding:10px;background:#0e1729;border:1px solid #35425e;color:white;border-radius:8px;margin:6px 0 13px;font-size:12px}.field:focus{outline:2px solid #7968ef;outline-offset:1px}label{display:block;font-size:11px;color:#c2cce0}.notice{background:#1d2a43;padding:11px;border-radius:8px;color:#b6c4dc;font-size:11px;line-height:1.6;margin:10px 0 0}.page{display:none}.page.active{display:block}.agent{padding:12px 0;border-top:1px solid #303d57;display:flex;align-items:center;gap:10px}.avatar{width:39px;height:39px;background:#302a5c;border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none}.agent-info{flex:1;min-width:0}.agent-info strong{font-size:12px}.agent-info .muted{margin:4px 0}.history{border-top:1px solid #303d57;padding:12px 0;font-size:12px}.progress{height:8px;background:#2a3853;border-radius:8px;margin:13px 0;overflow:hidden}.progress span{display:block;background:#8b7bfa;height:100%;width:0;transition:width .2s}.settings-card{max-width:650px}.dialog{background:#18243b;color:#edf1ff;border:1px solid #3a4865;border-radius:14px;padding:22px;width:min(430px,calc(100% - 30px));max-height:90vh;overflow:auto}.dialog::backdrop{background:#050914e8}.dialog h2{font-size:19px}.icon-btn{border:0;background:#293753;color:white;border-radius:7px;padding:8px}.chat{height:245px;overflow:auto;background:#0d172a;border:1px solid #33415f;border-radius:9px;padding:10px;font-size:12px;line-height:1.5}.bubble{padding:9px 11px;background:#25324e;border-radius:10px;margin:7px 0;max-width:90%;white-space:pre-wrap}.bubble.ai{margin-left:auto;background:#332c62}.button-row{display:flex;gap:8px;margin-top:12px}.button-row button{flex:1}.call-dialog{width:min(500px,calc(100% - 30px))}.sidebar .notice{margin-top:25px}@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{display:flex;align-items:center;overflow-x:auto;padding:9px;gap:4px}.logo{font-size:16px;margin:0 9px 0 2px}.sidebar nav{display:flex;gap:3px}.nav{width:auto;white-space:nowrap;padding:9px;font-size:11px}.sidebar .notice,.sidebar-foot{display:none}.main{padding:17px 12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.header h1{font-size:21px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">◉ VOICE<span>AI</span></div>
+      <nav>
+        <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+        <button class="nav" data-page="agents">◉ AI Agents</button>
+        <button class="nav" data-page="calls">☎ Call History</button>
+        <button class="nav" data-page="analytics">▥ Analytics</button>
+        <button class="nav" data-page="settings">⚙ Settings</button>
+      </nav>
+      <div class="notice">✦ VOICEAI 2.0<br>Multilingual business assistant</div>
+      <p class="sidebar-foot">Demo workspace</p>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <div>
+          <p class="eyebrow">BUSINESS WORKSPACE / <span id="crumb">DASHBOARD</span></p>
+          <h1 id="page-title">Welcome to VOICEAI</h1>
+          <p class="muted">Your multilingual AI calling control center.</p>
+        </div>
+        <span class="status">● Demo mode</span>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="stats">
+          <article class="card"><p class="label">Total demo calls</p><div class="number" id="total-calls">0</div></article>
+          <article class="card"><p class="label">Completed calls</p><div class="number" id="completed-calls">0</div></article>
+          <article class="card"><p class="label">AI agents</p><div class="number" id="agent-count">0</div></article>
+          <article class="card"><p class="label">Supported languages</p><div class="number">3</div></article>
+        </div>
+
+        <div class="two-col">
+          <article class="card">
+            <div class="card-heading"><h2>Your AI agents</h2><button class="btn" id="add-agent-dashboard">+ Create</button></div>
+            <div id="dashboard-agents"></div>
+          </article>
+          <article class="card">
+            <h2>Launch a demo call</h2>
+            <form id="call-form">
+              <label for="call-agent">Choose AI agent</label>
+              <select class="field" id="call-agent"></select>
+              <label for="customer-name">Customer name</label>
+              <input class="field" id="customer-name" value="Rahul Sharma" placeholder="Customer name">
+              <label for="call-language">Conversation language</label>
+              <select class="field" id="call-language">
+                <option>English</option><option>Hindi</option><option>Odia</option>
+              </select>
+              <label for="call-scenario">Business scenario</label>
+              <select class="field" id="call-scenario">
+                <option value="sales">Sales enquiry</option>
+                <option value="support">Customer support</option>
+                <option value="booking">Appointment booking</option>
+              </select>
+              <button class="btn green full" type="submit">☎ Start AI demo call</button>
+            </form>
+            <p class="notice">This is a simulated conversation. It does not place a real phone call.</p>
+          </article>
+        </div>
+        <article class="card"><h2>Recent calls</h2><div id="recent-calls"></div></article>
+      </section>
+
+      <section class="page" id="page-agents">
+        <article class="card">
+          <div class="card-heading"><div><h2>AI Agent Studio</h2><p class="muted">Create specialized multilingual agents for your business.</p></div><button class="btn" id="add-agent-page">+ Create agent</button></div>
+          <div id="all-agents"></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-calls">
+        <article class="card">
+          <h2>Conversation history</h2>
+          <input class="field" id="call-search" placeholder="Search customer, agent or scenario">
+          <div id="call-history"></div>
+          <button class="btn secondary" id="export-csv">Export call history CSV</button>
+        </article>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="stats">
+          <article class="card"><p class="label">Calls made</p><div class="number" id="analytics-total">0</div></article>
+          <article class="card"><p class="label">Completion rate</p><div class="number" id="completion-rate">0%</div></article>
+        </div>
+        <article class="card">
+          <h2>Language distribution</h2>
+          <div id="language-stats"></div>
+        </article>
+        <article class="card">
+          <h2>Call performance</h2><p class="muted">Completed versus total demo conversations.</p>
+          <div class="progress"><span id="performance-bar"></span></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-settings">
+        <article class="card settings-card">
+          <h2>Workspace configuration</h2>
+          <label for="business-name">Business name</label><input class="field" id="business-name" placeholder="Your business name">
+          <label for="default-language">Default language</label>
+          <select class="field" id="default-language"><option>English</option><option>Hindi</option><option>Odia</option></select>
+          <label for="business-type">Business type</label>
+          <select class="field" id="business-type">
+            <option>Customer support</option><option>Retail and e-commerce</option>
+            <option>Healthcare appointments</option><option>Travel and hospitality</option><option>Other</option>
+          </select>
+          <button class="btn" id="save-settings">Save settings</button><p class="muted" id="settings-message"></p>
+        </article>
+        <article class="card">
+          <h2>Demo account</h2><p class="muted" id="account-info">Local demo workspace</p>
+          <button class="btn secondary" id="reset-demo">Reset demo data</button>
+          <p class="notice">This prototype uses browser localStorage. It does not include secure production authentication or cloud storage.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="agent-dialog" class="dialog">
+    <form method="dialog" id="agent-form">
+      <div class="card-heading"><h2>Create your AI agent</h2><button class="icon-btn" value="cancel" aria-label="Close">✕</button></div>
+      <label for="new-agent-name">Agent name</label><input class="field" id="new-agent-name" required placeholder="e.g. Odia Customer Assistant">
+      <label for="new-agent-role">Agent purpose</label>
+      <select class="field" id="new-agent-role"><option>Customer Support</option><option>Sales</option><option>Appointment Booking</option><option>Receptionist</option></select>
+      <label for="new-agent-language">Agent language</label>
+      <select class="field" id="new-agent-language"><option>English</option><option>Hindi</option><option>Odia</option><option>English + Hindi</option><option>English + Hindi + Odia</option></select>
+      <button class="btn full" type="submit">Create agent</button>
+    </form>
+  </dialog>
+
+  <dialog id="call-dialog" class="dialog call-dialog">
+    <div class="card-heading"><h2>AI conversation simulator</h2><span class="status">DEMO ACTIVE</span></div>
+    <p class="muted" id="call-detail"></p>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="button-row"><button class="btn" id="next-response">Next response →</button><button class="btn secondary" id="end-call">End call</button></div>
+    <p class="notice">Text-based demo only. No audio or telephone connection is active.</p>
+  </dialog>
+
+  <dialog id="login-dialog" class="dialog">
+    <form id="login-form">
+      <div class="logo">◉ VOICE<span>AI</span></div>
+      <h2>Welcome to your workspace</h2><p class="muted">Enter a name to start your local demo session.</p>
+      <label for="login-name">Your name</label><input class="field" id="login-name" required placeholder="Your name">
+      <label for="login-business">Business name</label><input class="field" id="login-business" placeholder="Your business">
+      <button class="btn full" type="submit">Enter demo workspace</button>
+      <p class="notice">Demo-only access. This is not secure account authentication.</p>
+    </form>
+  </dialog>
+  <script>
+/* VOICEAI 2.0 — front-end demo only. No real calls are placed. */
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const STORAGE_KEY = "voiceai_github_demo_v1";
+  const DEFAULT_DATA = {
+    agents: [
+      {name:"Customer Care AI",role:"Customer Support",lang:"English",icon:"🎧"},
+      {name:"Odia Business Assistant",role:"Customer Support",lang:"Odia",icon:"🗣️"}
+    ],
+    calls:[], profile:"", business:"My Business",
+    defaultlang:"English", biztype:"Customer support"
+  };
+  let data = loadData();
+  let activeCall = null;
+  let scriptLines = [];
+  let scriptIndex = 0;
+
+  function loadData(){
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return saved ? {...structuredClone(DEFAULT_DATA),...saved} : structuredClone(DEFAULT_DATA);
+    } catch { return structuredClone(DEFAULT_DATA); }
+  }
+  function persist(){
+    try { localStorage.setItem(STORAGE_KEY,JSON.stringify(data)); }
+    catch { alert("Could not save data in this browser. Check local storage settings."); }
+  }
+  function escapeHTML(value){
+    return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function navigate(page){
+    document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+    $("page-"+page).classList.add("active");
+    document.querySelectorAll(".nav").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+    $("crumb").textContent=page.toUpperCase();
+    $("page-title").textContent=({
+      dashboard:"Welcome to VOICEAI",agents:"AI Agent Studio",calls:"Call history",
+      analytics:"Business analytics",settings:"Workspace settings"
+    })[page];
+  }
+  document.querySelectorAll(".nav").forEach(btn=>btn.addEventListener("click",()=>navigate(btn.dataset.page)));
+
+  function agentHTML(agent){
+    return `<div class="agent"><div class="avatar">${agent.icon||"🤖"}</div>
+      <div class="agent-info"><strong>${escapeHTML(agent.name)}</strong>
+      <p class="muted">${escapeHTML(agent.role)} · ${escapeHTML(agent.lang)}</p><span class="tag">● Ready</span></div>
+      <button class="btn secondary test-agent" data-agent="${escapeHTML(agent.name)}">Test</button></div>`;
+  }
+  function callHTML(call){
+    return `<div class="history"><div class="row"><strong>${escapeHTML(call.customer)}</strong><span class="tag">${escapeHTML(call.status)}</span></div>
+      <p class="muted">${escapeHTML(call.agent)} · ${escapeHTML(call.lang)} · ${escapeHTML(call.scenario)} · ${escapeHTML(call.date)}</p></div>`;
+  }
+  function refresh(){
+    $("dashboard-agents").innerHTML=data.agents.slice(0,3).map(agentHTML).join("");
+    $("all-agents").innerHTML=data.agents.map(agentHTML).join("");
+    $("call-agent").innerHTML=data.agents.map(a=>`<option>${escapeHTML(a.name)}</option>`).join("");
+    const completed=data.calls.filter(c=>c.status==="Completed").length;
+    $("total-calls").textContent=data.calls.length;
+    $("completed-calls").textContent=completed;
+    $("agent-count").textContent=data.agents.length;
+    $("analytics-total").textContent=data.calls.length;
+    $("completion-rate").textContent=data.calls.length?Math.round(completed/data.calls.length*100)+"%":"0%";
+    $("recent-calls").innerHTML=data.calls.slice(0,4).map(callHTML).join("")||'<p class="muted">No calls yet. Start a demo conversation!</p>';
+    renderHistory();
+    const languages=["English","Hindi","Odia"];
+    $("language-stats").innerHTML=languages.map(language=>{
+      const count=data.calls.filter(c=>c.lang===language).length;
+      const percent=data.calls.length?count/data.calls.length*100:0;
+      return `<div class="row"><span class="label">${language}</span><span class="label">${count} calls</span></div>
+        <div class="progress"><span style="width:${percent}%"></span></div>`;
+    }).join("");
+    $("performance-bar").style.width=(data.calls.length?completed/data.calls.length*100:0)+"%";
+    $("business-name").value=data.business||"";
+    $("default-language").value=data.defaultlang||"English";
+    $("business-type").value=data.biztype||"Customer support";
+    $("account-info").textContent=data.profile?`Demo workspace user: ${data.profile}`:"Local demo workspace";
+  }
+  function renderHistory(){
+    const query=($("call-search").value||"").toLowerCase();
+    const filtered=data.calls.filter(c=>(c.customer+" "+c.agent+" "+c.scenario).toLowerCase().includes(query));
+    $("call-history").innerHTML=filtered.map(callHTML).join("")||'<p class="muted">No matching conversations.</p>';
+  }
+
+  function openAgentDialog(){ $("agent-dialog").showModal(); $("new-agent-name").focus(); }
+  $("add-agent-dashboard").addEventListener("click",openAgentDialog);
+  $("add-agent-page").addEventListener("click",openAgentDialog);
+  $("agent-form").addEventListener("submit",event=>{
+    event.preventDefault();
+    const name=$("new-agent-name").value.trim();
+    if(!name)return;
+    data.agents.push({name,role:$("new-agent-role").value,lang:$("new-agent-language").value,icon:"🤖"});
+    persist();refresh();$("agent-dialog").close();$("agent-form").reset();
+  });
+
+  const scripts={
+    English:{
+      sales:[["ai","Hello! Thank you for calling. I am your AI business assistant. How can I help you today?"],["user","I want to know about your products."],["ai","Absolutely! I can help you explore our products, features and pricing. What are you interested in?"],["user","What is your most popular option?"],["ai","I can arrange a conversation with a product specialist to help you choose the right option."]],
+      support:[["ai","Welcome to customer support. How can I help you?"],["user","I am facing an issue with my service."],["ai","I am sorry to hear that. Could you explain what happened?"],["user","My service stopped working."],["ai","Thank you. I can record the issue and arrange a support follow-up."]],
+      booking:[["ai","Hello! Would you like to schedule an appointment?"],["user","Yes, tomorrow afternoon."],["ai","Certainly! I can record your preferred time."],["user","Please confirm it."],["ai","Your request is recorded in this demo. A live system would check availability and send confirmation."]]
+    },
+    Hindi:{
+      sales:[["ai","नमस्ते! हमारे व्यवसाय से संपर्क करने के लिए धन्यवाद। मैं आपकी कैसे मदद कर सकता हूँ?"],["user","मुझे आपके उत्पादों के बारे में जानकारी चाहिए।"],["ai","बिल्कुल! मैं आपको उत्पादों की जानकारी और कीमत समझाने में मदद कर सकता हूँ।"],["user","आपका सबसे लोकप्रिय उत्पाद कौन सा है?"],["ai","मैं आपको हमारे विशेषज्ञ से बात करने की व्यवस्था करने में मदद कर सकता हूँ।"]],
+      support:[["ai","नमस्ते! ग्राहक सहायता में आपका स्वागत है। मैं आपकी कैसे मदद कर सकता हूँ?"],["user","मुझे अपनी सेवा में समस्या आ रही है।"],["ai","इसके लिए खेद है। कृपया बताएं कि क्या समस्या हो रही है?"],["user","मेरी सेवा काम नहीं कर रही है।"],["ai","धन्यवाद। मैं आपकी समस्या दर्ज करके सहायता टीम तक पहुँचा सकता हूँ।"]],
+      booking:[["ai","नमस्ते! क्या आप अपॉइंटमेंट बुक करना चाहते हैं?"],["user","हाँ, कल दोपहर।"],["ai","ज़रूर। मैं आपका पसंदीदा समय दर्ज कर सकता हूँ।"],["user","कृपया इसकी पुष्टि करें।"],["ai","आपका अनुरोध इस डेमो में दर्ज हो गया है।"]]
+    },
+    Odia:{
+      sales:[["ai","ନମସ୍କାର! ଆମ ବ୍ୟବସାୟ ସହ ଯୋଗାଯୋଗ କରିଥିବାରୁ ଧନ୍ୟବାଦ। ମୁଁ ଆପଣଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?"],["user","ମୁଁ ଆପଣଙ୍କ ଉତ୍ପାଦ ବିଷୟରେ ଜାଣିବାକୁ ଚାହେଁ।"],["ai","ନିଶ୍ଚୟ! ମୁଁ ଉତ୍ପାଦ ଏବଂ ମୂଲ୍ୟ ବିଷୟରେ ସୂଚନା ଦେଇପାରିବି।"],["user","ଆପଣଙ୍କର ଲୋକପ୍ରିୟ ଉତ୍ପାଦ କେଉଁଟି?"],["ai","ଅଧିକ ସୂଚନା ପାଇଁ ମୁଁ ଆପଣଙ୍କୁ ଆମ ବିଶେଷଜ୍ଞଙ୍କ ସହ କଥା ହେବାରେ ସାହାଯ୍ୟ କରିପାରିବି।"]],
+      support:[["ai","ନମସ୍କାର! ଗ୍ରାହକ ସେବାକୁ ସ୍ୱାଗତ। ମୁଁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?"],["user","ମୋ ସେବାରେ ଏକ ସମସ୍ୟା ହେଉଛି।"],["ai","ଏଥିପାଇଁ ଦୁଃଖିତ। ଦୟାକରି ସମସ୍ୟାଟି ବିଷୟରେ କୁହନ୍ତୁ।"],["user","ମୋ ସେବା କାମ କରୁନାହିଁ।"],["ai","ଧନ୍ୟବାଦ। ମୁଁ ଆପଣଙ୍କ ସମସ୍ୟାକୁ ଲିପିବଦ୍ଧ କରିପାରିବି।"]],
+      booking:[["ai","ନମସ୍କାର! ଆପଣ ଏକ ଆପଏଣ୍ଟମେଣ୍ଟ ବୁକ୍ କରିବାକୁ ଚାହାଁନ୍ତି କି?"],["user","ହଁ, ଆସନ୍ତାକାଲି ଅପରାହ୍ନରେ।"],["ai","ନିଶ୍ଚୟ। ମୁଁ ଆପଣଙ୍କ ପସନ୍ଦର ସମୟ ଲିପିବଦ୍ଧ କରିପାରିବି।"],["user","ଦୟାକରି ନିଶ୍ଚିତ କରନ୍ତୁ।"],["ai","ଏହି ଡେମୋରେ ଆପଣଙ୍କ ଅନୁରୋଧ ଲିପିବଦ୍ଧ ହୋଇଛି।"]]
+    }
+  };
+  function addChatLine(speaker,message){
+    const div=document.createElement("div");
+    div.className="bubble "+(speaker==="ai"?"ai":"");
+    const label=document.createElement("strong");
+    label.textContent=speaker==="ai"?"AI Agent":"Customer";
+    const text=document.createElement("div");text.textContent=message;
+    div.append(label,text);$("chat").append(div);$("chat").scrollTop=$("chat").scrollHeight;
+  }
+  function startCall(){
+    const language=$("call-language").value;
+    const scenario=$("call-scenario").value;
+    activeCall={
+      customer:$("customer-name").value.trim()||"Guest",
+      agent:$("call-agent").value,lang:language,
+      scenario:$("call-scenario").selectedOptions[0].text
+    };
+    scriptLines=scripts[language][scenario];scriptIndex=0;
+    $("chat").replaceChildren();
+    $("call-detail").textContent=`${activeCall.customer} · ${activeCall.agent} · ${language}`;
+    addChatLine("ai","Demo session connected. Select Next response to begin.");
+    $("next-response").textContent="Start conversation →";
+    $("call-dialog").showModal();
+  }
+  $("call-form").addEventListener("submit",event=>{event.preventDefault();startCall();});
+  $("next-response").addEventListener("click",()=>{
+    if(!activeCall)return;
+    if(scriptIndex<scriptLines.length){
+      const [speaker,message]=scriptLines[scriptIndex++];
+      addChatLine(speaker,message);
+      $("next-response").textContent=scriptIndex===scriptLines.length?"Finish conversation →":"Next response →";
+    } else finishCall();
+  });
+  function finishCall(){
+    if(!activeCall)return;
+    data.calls.unshift({...activeCall,status:"Completed",date:new Date().toLocaleString()});
+    activeCall=null;persist();refresh();$("call-dialog").close();
+  }
+  $("end-call").addEventListener("click",finishCall);
+  document.addEventListener("click",event=>{
+    const button=event.target.closest(".test-agent");
+    if(button){
+      $("call-agent").value=button.dataset.agent;
+      navigate("dashboard");$("customer-name").focus();
+    }
+  });
+  $("call-search").addEventListener("input",renderHistory);
+
+  $("export-csv").addEventListener("click",()=>{
+    const headers=["Customer","Agent","Language","Scenario","Status","Date"];
+    const rows=data.calls.map(c=>[c.customer,c.agent,c.lang,c.scenario,c.status,c.date]);
+    const csv=[headers,...rows].map(row=>row.map(value=>`"${String(value??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+    const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+    const link=document.createElement("a");link.href=url;link.download="voiceai-call-history.csv";link.click();URL.revokeObjectURL(url);
+  });
+  $("save-settings").addEventListener("click",()=>{
+    data.business=$("business-name").value.trim();
+    data.defaultlang=$("default-language").value;
+    data.biztype=$("business-type").value;
+    persist();$("settings-message").textContent="Settings saved in this browser.";
+  });
+  $("reset-demo").addEventListener("click",()=>{
+    if(!confirm("Reset all demo agents, calls and settings?"))return;
+    localStorage.removeItem(STORAGE_KEY);data=structuredClone(DEFAULT_DATA);refresh();
+    $("settings-message").textContent="Demo data has been reset.";
+  });
+  $("login-form").addEventListener("submit",event=>{
+    event.preventDefault();
+    data.profile=$("login-name").value.trim();
+    data.business=$("login-business").value.trim()||"My Business";
+    persist();$("login-dialog").close();refresh();
+  });
+
+  refresh();
+  if(!data.profile)$("login-dialog").showModal();
+})();
+  </script>
+</body>
+</html>
