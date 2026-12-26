@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tjodUXuoBIn7/Wp6TxBGeWSyvRUXpgg7zz67sM0g4qQ='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src 'none'; font-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jT36tIFnSsaS2bFSW3MHZVF+ZUSHrQwkCfljgQI/WCk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src 'none'; font-src 'none'; frame-src 'none'; worker-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="VOICEAI — a multilingual business AI call agent demo.">
@@ -112,12 +112,12 @@ body{background:radial-gradient(ellipse at 78% 0%,#182e44 0%,transparent 44%),va
           <article class="card"><p class="label">Completion rate</p><div class="number" id="completion-rate">0%</div></article>
         </div>
         <article class="card">
-          <h2>Language distribution</h2>
+          <h2>Languages used</h2><p class="muted">Sessions may use multiple languages.</p>
           <div id="language-stats"></div>
         </article>
         <article class="card">
           <h2>Call performance</h2><p class="muted">Completed versus total demo conversations.</p>
-          <div class="progress"><span id="performance-bar"></span></div>
+          <div class="progress"><span id="performance-bar"></span></div><div id="extra-analytics"></div><p class="notice">Metrics are measured from demo sessions only; prior records without metrics are excluded from averages.</p>
         </article>
       </section>
 
@@ -160,7 +160,7 @@ body{background:radial-gradient(ellipse at 78% 0%,#182e44 0%,transparent 44%),va
     <p class="muted" id="call-detail"></p>
     <div class="chat" id="chat" aria-live="polite"></div>
     <div class="button-row"><button class="btn" id="next-response">Next response →</button><button class="btn secondary" id="end-call">End call</button></div>
-    <p class="notice">Text-based demo only. No audio or telephone connection is active.</p>
+    <div class="button-row"><label for="live-lang">Conversation language</label><select class="field" id="live-lang"><option>English</option><option>Hindi</option><option>Odia</option></select></div><div class="button-row"><select class="field" id="interrupt-type" aria-label="Interrupt request"><option value="0">Please repeat</option><option value="1">Pause and clarify</option><option value="2">Request human handoff</option></select><button class="btn secondary" id="interrupt-call">Interrupt</button></div><p id="interrupt-state" class="muted" role="status"></p><p class="notice">Rule-based text rehearsal only. No microphone, audio, telephone connection, support ticket or real booking.</p>
   </dialog>
 
   <dialog id="login-dialog" class="dialog">
@@ -201,6 +201,13 @@ body{background:radial-gradient(ellipse at 78% 0%,#182e44 0%,transparent 44%),va
   let activeCall = null;
   let scriptLines = [];
   let scriptIndex = 0;
+  let paused=false, started=0, lastAI=-1, activeScenario="support";
+  const metric=v=>Number.isFinite(v)&&v>=0?Math.min(Math.floor(v),86400000):null;
+  const interruptPhrases={
+    English:[["Please repeat that.","Certainly, let me repeat."],["Wait, what happens next?","We can continue where we paused."],["I want to speak to a human.","Human handoff requested in this demo only. No real handoff is made."],"Continuing in English."],
+    Hindi:[["कृपया दोबारा बताइए।","ज़रूर, मैं फिर से बताता हूँ।"],["रुकिए, आगे क्या होगा?","हम वहीं से बातचीत जारी रख सकते हैं।"],["मैं किसी व्यक्ति से बात करना चाहता हूँ।","इस डेमो में मानव सहायता का अनुरोध दर्ज किया गया है। वास्तविक हस्तांतरण नहीं हुआ।"],"अब हिंदी में जारी रखते हैं।"],
+    Odia:[["ଦୟାକରି ପୁଣି କୁହନ୍ତୁ।","ନିଶ୍ଚୟ, ମୁଁ ପୁଣି କହୁଛି।"],["ଟିକେ ରୁହନ୍ତୁ, ତାପରେ କଣ ହେବ?","ଆମେ ଯେଉଁଠି ରହିଥିଲୁ ସେଠାରୁ ଆରମ୍ଭ କରିପାରିବା।"],["ମୁଁ ଜଣେ ମଣିଷଙ୍କ ସହ କଥା ହେବାକୁ ଚାହେଁ।","ଏହି ଡେମୋରେ ମାନବ ସହାୟତା ଅନୁରୋଧ ଲିପିବଦ୍ଧ ହୋଇଛି। ପ୍ରକୃତ ହସ୍ତାନ୍ତର ହୋଇନାହିଁ।"],"ଏବେ ଓଡ଼ିଆରେ କଥାବାର୍ତ୍ତା ଜାରି ରଖିବା।"]
+  };
 
   function loadData(){
     const base=structuredClone(DEFAULT_DATA);
@@ -216,7 +223,7 @@ body{background:radial-gradient(ellipse at 78% 0%,#182e44 0%,transparent 44%),va
       const calls=Array.isArray(saved.calls)?saved.calls.slice(0,MAX_CALLS).filter(obj).map(c=>({
         customer:textField(c.customer,"Guest"), agent:textField(c.agent,"Demo agent"),
         lang:allowed(c.lang,LANGUAGES,"English"),scenario:allowed(c.scenario,SCENARIOS,"Customer support"),
-        status:allowed(c.status,["Completed","Ended early"],"Ended early"),date:textField(c.date,"Not recorded",64)
+        status:allowed(c.status,["Completed","Ended early","Handoff requested"],"Ended early"),date:textField(c.date,"Not recorded",64),languages:Array.isArray(c.languages)?[...new Set(c.languages.filter(l=>LANGUAGES.includes(l)))]:[allowed(c.lang,LANGUAGES,"English")],durationMs:metric(c.durationMs),turns:metric(c.turns),interruptions:metric(c.interruptions),switches:metric(c.switches)
       })):[];
       return {agents:agents.length?agents:base.agents,calls,
         profile:textField(saved.profile),business:textField(saved.business,"My Business"),
@@ -251,7 +258,7 @@ body{background:radial-gradient(ellipse at 78% 0%,#182e44 0%,transparent 44%),va
   }
   function callHTML(call){
     return `<div class="history"><div class="row"><strong>${escapeHTML(call.customer)}</strong><span class="tag">${escapeHTML(call.status)}</span></div>
-      <p class="muted">${escapeHTML(call.agent)} · ${escapeHTML(call.lang)} · ${escapeHTML(call.scenario)} · ${escapeHTML(call.date)}</p></div>`;
+      <p class="muted">${escapeHTML(call.agent)} · ${escapeHTML((call.languages||[call.lang]).join(" → "))} · ${escapeHTML(call.scenario)} · ${escapeHTML(call.date)}</p>${call.turns!=null?`<p class="muted">${call.turns} turns · ${call.interruptions||0} interruptions · ${Math.round(call.durationMs/1000)}s</p>`:""}</div>`;
   }
   function refresh(){
     $("dashboard-agents").innerHTML=data.agents.slice(0,3).map(agentHTML).join("");
@@ -267,12 +274,15 @@ body{background:radial-gradient(ellipse at 78% 0%,#182e44 0%,transparent 44%),va
     renderHistory();
     const languages=["English","Hindi","Odia"];
     $("language-stats").innerHTML=languages.map(language=>{
-      const count=data.calls.filter(c=>c.lang===language).length;
+      const count=data.calls.filter(c=>(c.languages||[c.lang]).includes(language)).length;
       const percent=data.calls.length?count/data.calls.length*100:0;
       return `<div class="row"><span class="label">${language}</span><span class="label">${count} calls</span></div>
         <div class="progress"><span style="width:${percent}%"></span></div>`;
     }).join("");
     $("performance-bar").style.width=(data.calls.length?completed/data.calls.length*100:0)+"%";
+    const sum=k=>data.calls.reduce((n,c)=>n+(c[k]??0),0);
+    const avg=(k,scale=1)=>{const a=data.calls.filter(c=>c[k]!=null);return a.length?Math.round(a.reduce((n,c)=>n+c[k],0)/a.length/scale*10)/10:"—";};
+    $("extra-analytics").innerHTML=`<p class="muted">Interruptions: ${sum("interruptions")} · Language switches: ${sum("switches")} · Handoff requests: ${data.calls.filter(c=>c.status==="Handoff requested").length}</p><p class="muted">Average turns: ${avg("turns")} · Average duration (seconds): ${avg("durationMs",1000)}</p><h2>Scenario completion</h2>`+SCENARIOS.map(s=>{const a=data.calls.filter(c=>c.scenario===s);return `<p class="muted">${s}: ${a.filter(c=>c.status==="Completed").length}/${a.length} completed</p>`;}).join("");
     $("business-name").value=data.business||"";
     $("default-language").value=data.defaultlang||"English";
     $("business-type").value=data.biztype||"Customer support";
@@ -314,7 +324,7 @@ body{background:radial-gradient(ellipse at 78% 0%,#182e44 0%,transparent 44%),va
       booking:[["ai","ନମସ୍କାର! ଆପଣ ଏକ ଆପଏଣ୍ଟମେଣ୍ଟ ବୁକ୍ କରିବାକୁ ଚାହାଁନ୍ତି କି?"],["user","ହଁ, ଆସନ୍ତାକାଲି ଅପରାହ୍ନରେ।"],["ai","ନିଶ୍ଚୟ। ମୁଁ ଆପଣଙ୍କ ପସନ୍ଦର ସମୟ ଲିପିବଦ୍ଧ କରିପାରିବି।"],["user","ଦୟାକରି ନିଶ୍ଚିତ କରନ୍ତୁ।"],["ai","ଏହି ଡେମୋରେ ଆପଣଙ୍କ ଅନୁରୋଧ ଲିପିବଦ୍ଧ ହୋଇଛି।"]]
     }
   };
-  function addChatLine(speaker,message){
+  function addChatLine(speaker,message,count=true){if(activeCall&&count)activeCall.turns++;
     const div=document.createElement("div");
     div.className="bubble "+(speaker==="ai"?"ai":"");
     const label=document.createElement("strong");
@@ -328,27 +338,45 @@ body{background:radial-gradient(ellipse at 78% 0%,#182e44 0%,transparent 44%),va
     activeCall={
       customer:textField($("customer-name").value,"Guest"),
       agent:textField($("call-agent").value,"Demo agent"),lang:language,
-      scenario:({sales:"Sales enquiry",support:"Customer support",booking:"Appointment booking"})[scenario]
+      scenario:({sales:"Sales enquiry",support:"Customer support",booking:"Appointment booking"})[scenario],languages:[language],durationMs:0,turns:0,interruptions:0,switches:0
     };
-    scriptLines=scripts[language][scenario];scriptIndex=0;
+    scriptLines=scripts[language][scenario];scriptIndex=0;paused=false;lastAI=-1;started=performance.now();activeScenario=scenario;$("live-lang").value=language;$("interrupt-state").textContent="";
     $("chat").replaceChildren();
     $("call-detail").textContent=`${activeCall.customer} · ${activeCall.agent} · ${language}`;
-    addChatLine("ai","Demo session connected. Select Next response to begin.");
+    addChatLine("ai","Demo session connected. Select Next response to begin.",false);
     $("next-response").textContent="Start conversation →";
     $("call-dialog").showModal();
   }
   $("call-form").addEventListener("submit",event=>{event.preventDefault();startCall();});
   $("next-response").addEventListener("click",()=>{
     if(!activeCall)return;
+    if(paused){paused=false;$("interrupt-state").textContent="Rehearsal resumed; script position preserved.";$("next-response").textContent=scriptIndex===scriptLines.length?"Finish conversation →":"Next response →";return;}
     if(scriptIndex<scriptLines.length){
-      const [speaker,message]=scriptLines[scriptIndex++];
+      const [speaker,message]=scriptLines[scriptIndex++];if(speaker==="ai")lastAI=scriptIndex-1;
       addChatLine(speaker,message);
       $("next-response").textContent=scriptIndex===scriptLines.length?"Finish conversation →":"Next response →";
     } else finishCall();
   });
-  function finishCall(){
+  $("live-lang").addEventListener("change",()=>{
     if(!activeCall)return;
-    data.calls.unshift({...activeCall,status:scriptIndex===scriptLines.length?"Completed":"Ended early",date:new Date().toLocaleString()});
+    const lang=allowed($("live-lang").value,LANGUAGES,activeCall.lang);
+    scriptLines=scripts[lang][activeScenario];
+    activeCall.languages=[...new Set([...activeCall.languages,lang])];activeCall.switches++;
+    addChatLine("ai",interruptPhrases[lang][3]);
+    $("call-detail").textContent=`${activeCall.customer} · ${activeCall.agent} · ${lang}`;
+  });
+  $("interrupt-call").addEventListener("click",()=>{
+    if(!activeCall)return;
+    const lang=$("live-lang").value,kind=Number($("interrupt-type").value),pair=interruptPhrases[lang]?.[kind];
+    if(!Array.isArray(pair))return;
+    activeCall.interruptions++;addChatLine("user",pair[0]);addChatLine("ai",pair[1]);
+    if(kind===2){finishCall("Handoff requested");return;}
+    if(kind===0&&lastAI>=0)addChatLine("ai",scriptLines[lastAI][1]);
+    paused=true;$("interrupt-state").textContent="Paused at the current script position. Resume when ready.";$("next-response").textContent="Resume conversation →";
+  });
+  function finishCall(outcome){
+    if(!activeCall)return;
+    data.calls.unshift({...activeCall,status:typeof outcome==="string"?outcome:scriptIndex===scriptLines.length&&!paused?"Completed":"Ended early",date:new Date().toLocaleString(),durationMs:Math.round(Math.max(0,performance.now()-started))});
     data.calls=data.calls.slice(0,MAX_CALLS);
     activeCall=null;persist();refresh();$("call-dialog").close();
   }
@@ -364,8 +392,8 @@ body{background:radial-gradient(ellipse at 78% 0%,#182e44 0%,transparent 44%),va
   $("call-search").addEventListener("input",renderHistory);
 
   $("export-csv").addEventListener("click",()=>{
-    const headers=["Customer","Agent","Language","Scenario","Status","Date"];
-    const rows=data.calls.map(c=>[c.customer,c.agent,c.lang,c.scenario,c.status,c.date]);
+    const headers=["Customer","Agent","Initial language","Scenario","Status","Date","Languages used","Interruptions","Switches","Turns","Duration seconds"];
+    const rows=data.calls.map(c=>[c.customer,c.agent,c.lang,c.scenario,c.status,c.date,(c.languages||[c.lang]).join("; "),c.interruptions,c.switches,c.turns,c.durationMs==null?"":Math.round(c.durationMs/1000)]);
     const csvCell=value=>{
       let field=String(value??"");
       if(/^[\s\uFEFF]*[=+\-@＝＋－＠]/u.test(field)||/^[\t\r\n]/.test(field))field="'"+field;
