@@ -1,4 +1,4 @@
-import {API_ORIGIN,LOCALES,MAX_TEXT,RealtimeSession,VoiceActivity,rms,availableVoice,languageOf,percentile} from './realtime-core.mjs';
+import {API_ORIGIN,LOCALES,MAX_TEXT,RealtimeSession,VoiceActivity,rms,availableVoice,languageOf,percentile} from './realtime-core.mjs?v=3b3f07463d3f';
 const $=id=>document.getElementById(id), text=(id,value)=>{$(id).textContent=value;};
 const finite=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
 const ms=v=>finite(v)?Math.round(v)+' ms':'N/A';
