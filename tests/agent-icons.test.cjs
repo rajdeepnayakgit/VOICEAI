@@ -43,7 +43,9 @@ test('CSP hash still matches exactly and strict network restrictions remain',()=
   const csp=html.match(/Content-Security-Policy" content="([^"]+)"/)[1];
   assert.ok(csp.includes("script-src 'sha256-"+digest+"'"));
   assert.ok(csp.includes("default-src 'none'"));
-  assert.ok(csp.includes("connect-src 'none'"));
+  assert.ok(csp.includes("connect-src 'self' https://voiceai-realtime.rajdeepnayak201.workers.dev;"));
+  assert.ok(!/connect-src[^;]*\*/.test(csp));
+  assert.ok(csp.includes("script-src 'sha256-"+digest+"' 'self';"));
   assert.ok(csp.includes("form-action 'none'"));
 });
 

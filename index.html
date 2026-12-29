@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1zw9grECaX8Rm7lrVJ7GRRNeW+ZFieIgNA47STVCEUI='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src 'none'; font-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1zw9grECaX8Rm7lrVJ7GRRNeW+ZFieIgNA47STVCEUI=' 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://voiceai-realtime.rajdeepnayak201.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'; media-src 'none'; font-src 'none'; frame-src 'none'; worker-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="VOICEAI — a multilingual business AI call agent demo.">
@@ -92,6 +92,20 @@ body{background:radial-gradient(ellipse at 73% -10%,#204256 0,transparent 48%),r
 @media(max-width:350px){.header{flex-wrap:wrap}.voice-stage{padding:16px 13px 10px}.stage-art{height:142px}.stage-copy h2{font-size:26px}.signal-platform,.signal-orbit{width:154px;height:154px}.signal-orbit.orbit-two{width:184px;height:184px}.float-label{font-size:9px;right:2%;padding:5px 8px}.button-row{flex-wrap:wrap}.button-row button{min-width:100px}}
 @media(prefers-reduced-motion:reduce){.signal-deck{animation:none!important}.card,.btn,.nav,.progress span{transition:none!important}}
 
+/* Realtime workspace: measured signal only; simulator styles unchanged. */
+.rt-stage{margin-bottom:20px}.rt-stage .stage-copy{min-width:0}.rt-signal{min-width:0;background:linear-gradient(145deg,#142c3d,#0d1828 80%);border:1px solid #5a8a8a66;border-radius:22px;padding:19px;box-shadow:inset 0 1px 1px #9aeed023,0 20px 40px #0005}
+.rt-orb{width:90px;height:90px;border:1px solid #8df7cd88;border-radius:50%;margin:6px auto 18px;display:grid;place-items:center;background:radial-gradient(circle at 33% 24%,#b7ffe0,#2b948c 34%,#1b364e 62%,#081727 82%);box-shadow:0 14px 30px #0006,0 0 35px #5be6b82a;transform:perspective(280px) rotateX(12deg);position:relative}.rt-orb i{position:absolute;inset:-8px;border:1px dashed #85d4bf88;border-radius:50%}.rt-orb b{width:28px;height:28px;border:2px solid #dcfff7;border-radius:50%;box-shadow:0 0 15px #92ebd4}
+.rt-meter-label{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#aee2ce;line-height:1.35}.rt-signal canvas{display:block;width:100%;height:auto;min-height:76px;border:1px solid #427b76;border-radius:12px;margin-top:9px;background:#091522}
+.rt-grid{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,1.2fr);gap:14px}.rt-controls,.rt-conversation{min-width:0}.rt-check{display:flex;align-items:flex-start;gap:10px;line-height:1.5;font-size:12px;padding:11px 0;color:#d1e5ee}.rt-check input{margin:3px 0 0;accent-color:var(--accent,#72d4ae);flex:none}
+.rt-interim{padding:11px;border-radius:12px;background:#102333;border:1px solid #365664;color:#c7eadf;display:flex;gap:9px;align-items:center;min-height:46px;overflow-wrap:anywhere}.rt-dot{display:inline-block;background:#87e1ba;flex:none;width:8px;height:8px;border-radius:50%;box-shadow:0 0 8px #8df9d077}
+.rt-transcript{height:260px;overflow:auto;display:flex;flex-direction:column;background:#0b1727;border:1px solid #385367;border-radius:13px;margin:12px 0;padding:12px;gap:10px;scrollbar-width:thin}.rt-message{margin:0;padding:12px;background:#1a3444;border:1px solid #436577;border-radius:12px;max-width:92%;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px;line-height:1.65}.rt-message.user{align-self:flex-end;background:#263649}.rt-message.assistant{align-self:flex-start}.rt-message small{display:block;margin-bottom:5px;color:#a9d6c8;font-size:10px;text-transform:uppercase;font-weight:800;letter-spacing:.7px}
+.rt-tool-box{border-top:1px solid #355263;padding-top:14px;margin-top:18px}.rt-tool-box [hidden]{display:none!important}.rt-tool-box #rt-proposal{padding:12px;border:1px solid #a5e9aa88;border-radius:12px;background:#24483b40}.rt-tool-box #rt-proposal-text{font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.rt-trace{max-height:220px;overflow:auto;display:grid;gap:7px}.rt-trace-item{padding:9px 11px;background:#122739;border:1px solid #375366;border-radius:9px;line-height:1.45;overflow-wrap:anywhere;font-size:12px}
+.rt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:12px 0}.rt-kpi{padding:13px;background:linear-gradient(145deg,#203948,#112333);border:1px solid #426572;border-radius:12px;box-shadow:inset 0 1px 1px #91e8c91b,0 10px 20px #0002;min-width:0}.rt-kpi span{display:block;font-size:11px;color:#a1c4c6;line-height:1.3}.rt-kpi strong{display:block;font-size:23px;letter-spacing:-.5px;color:#d8f8e8;margin-top:8px;overflow-wrap:anywhere}.rt-kpi small{display:block;color:#a1b3c8;font-size:10px;margin-top:6px}
+.rt-scroll{overflow:auto}.rt-table{border-collapse:collapse;width:100%;font-size:12px;text-align:left;color:#d7e9e8;min-width:660px}.rt-table caption{text-align:left;color:#a2b5c7;padding:12px 0 8px}.rt-table th,.rt-table td{padding:12px 9px;border-top:1px solid #32505e;white-space:nowrap}.rt-table th{font-weight:700;color:#a7e5ca}.rt-table td .rt-bar{display:block;height:5px;margin-top:6px;border-radius:6px;background:#81caae55;max-width:100%}.rt-table td .rt-bar i{display:block;height:100%;border-radius:6px;background:#7af4c4}
+#rt-status[data-state="Speaking"]{background:#405833}#rt-status[data-state="Generating"]{background:#384e65}#rt-status[data-state="Interrupted"]{background:#644f30}#rt-status[data-state="Recoverable error"]{background:#653f44}.rt-stage .stage-pills span{overflow-wrap:anywhere}.rt-controls button[disabled],.rt-conversation button[disabled]{opacity:.45;cursor:not-allowed}
+@media(max-width:840px){.rt-grid{grid-template-columns:1fr}.rt-stage{grid-template-columns:1fr}.rt-signal{padding:14px}.rt-orb{width:65px;height:65px;margin:3px auto 12px}.rt-transcript{height:220px}.rt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.rt-orb{transform:none}.rt-signal,.rt-kpi{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -126,6 +140,7 @@ body{background:radial-gradient(ellipse at 73% -10%,#204256 0,transparent 48%),r
             <h2 id="voice-stage-title">Every conversation.<br><span>More confidence.</span></h2>
             <p>Practice business conversations in English, Hindi and Odia. Rehearse interruptions, language switches and handoffs in a private text simulation.</p>
             <div class="stage-pills"><span>3 languages</span><span>Browser-local</span><span>Text rehearsal only</span></div>
+            <button class="btn green" type="button" id="rt-launch" style="margin-top:15px">Open realtime voice workspace ↗</button>
           </div>
           <div class="stage-art" aria-hidden="true">
             <div class="signal-platform"></div><div class="signal-orbit"></div><div class="signal-orbit orbit-two"></div>
@@ -221,6 +236,68 @@ body{background:radial-gradient(ellipse at 73% -10%,#204256 0,transparent 48%),r
           <p class="notice">Session data stays in this browser tab and is not sent to a server. Use fictional details only. Reset clears VOICEAI session data and any older VOICEAI data stored by the previous demo. Exported CSV files remain on your device. This is not a production account.</p>
         </article>
       </section>
+      <section class="page" id="page-realtime">
+        <article class="voice-stage rt-stage" aria-labelledby="rt-title">
+          <div class="stage-copy"><div class="stage-kicker">REALTIME VOICE LAB · BROWSER STT / WORKERS AI / BROWSER TTS</div>
+            <h2 id="rt-title">Talk naturally.<br><span>See every signal.</span></h2>
+            <p>Use live browser speech recognition or an editable text question, stream the model response, then play sentence-sized segments with a matching installed voice. Business tools affect only a fictional sandbox.</p>
+            <div class="stage-pills"><span id="rt-status" role="status">Ready</span><span id="rt-backend">Backend not checked</span><span>No real calls</span></div>
+          </div>
+          <div class="rt-signal"><div class="rt-orb" aria-hidden="true"><i></i><b></b></div>
+            <div class="rt-meter-label"><span>MICROPHONE RMS · LIVE DATA</span><span id="rt-level">Off</span></div>
+            <canvas id="rt-wave" width="640" height="120" aria-label="Live microphone waveform; zero while microphone is off"></canvas>
+            <p class="muted" id="rt-wave-note">The waveform is measured from the active microphone, not an animation.</p>
+          </div>
+        </article>
+
+        <div class="rt-grid">
+          <article class="card rt-controls">
+            <div class="card-heading"><h2>01 / Consent & language</h2><span class="tag">Opt in</span></div>
+            <p class="notice">Do not enter personal, financial or health data. Raw audio is never recorded or uploaded by this app. Browser speech recognition or synthesis may send audio or text to the browser/OS vendor; its processing and retention policies may differ. AI receives only the submitted transcript and bounded conversation history over HTTPS.</p>
+            <label class="rt-check"><input id="rt-mic-consent" type="checkbox"> I allow this page to access my microphone and measure the local audio level.</label>
+            <label class="rt-check"><input id="rt-speech-consent" type="checkbox"> I allow browser speech services, which may use a remote vendor.</label>
+            <label class="rt-check"><input id="rt-ai-consent" type="checkbox"> I allow the real AI backend to process submitted text and recent context.</label>
+            <label for="rt-lang">Recognition locale (must be selected for microphone)</label>
+            <select id="rt-lang" class="field"><option value="en">English · en-IN</option><option value="hi">Hindi · hi-IN</option><option value="or">Odia · or-IN (availability varies)</option></select>
+            <label for="rt-response-lang">Answer language</label>
+            <select id="rt-response-lang" class="field"><option value="auto">Auto-suggest from transcript script</option><option value="en">English</option><option value="hi">Hindi</option><option value="or">Odia (best effort)</option></select>
+            <p class="muted" id="rt-lang-note">Speech recognition requires a locale supported by your browser. Auto-suggest uses typed or recognized script, not acoustic language identification. Odia may be unavailable; text always works if the backend is reachable.</p>
+            <label class="rt-check"><input id="rt-auto-send" type="checkbox"> Send final speech automatically (when AI consent is enabled).</label>
+            <label class="rt-check"><input id="rt-tts" type="checkbox"> Play AI sentences with browser speech synthesis (requires speech consent).</label>
+            <div class="button-row"><button class="btn green" type="button" id="rt-start">Start microphone</button><button class="btn secondary" type="button" id="rt-stop" disabled>Stop microphone</button></div>
+            <button class="btn secondary full" type="button" id="rt-cancel">Interrupt AI / stop playback</button>
+            <p class="muted" id="rt-support"></p><p class="notice">Voice activity barge-in uses sustained local audio energy during AI playback. Headphones are strongly recommended: speakers or nearby sound can trigger a false interruption. Echo cancellation, noise suppression and gain control are requested from the browser; device support varies.</p>
+          </article>
+          <article class="card rt-conversation">
+            <div class="card-heading"><h2>02 / Live conversation</h2><button type="button" class="btn secondary" id="rt-clear">Clear session</button></div>
+            <p class="muted">Editable interim transcript · separate from simulator history · tab memory only</p>
+            <div class="rt-interim"><span class="rt-dot" aria-hidden="true"></span><span id="rt-interim">Microphone inactive</span></div>
+            <div class="rt-transcript" id="rt-transcript" aria-label="Live conversation transcript"></div>
+            <label for="rt-input">Final transcript / type a message</label>
+            <textarea id="rt-input" class="field" rows="3" maxlength="500" placeholder="Ask about the fictional product catalog, appointment slots, or order VA-1001"></textarea>
+            <button class="btn green full" type="button" id="rt-send">Send to live AI</button>
+            <p class="notice" id="rt-notice" role="status">No audio is saved. If the speech service is unavailable, type a message instead. If model service is unavailable, return to the text simulator.</p>
+            <section class="rt-tool-box" aria-labelledby="rt-tool-title"><h2 id="rt-tool-title">03 / Validated sandbox tools</h2><div id="rt-proposal" hidden><p id="rt-proposal-text"></p><div class="button-row"><button class="btn green" id="rt-confirm" type="button">Confirm sandbox action</button><button class="btn secondary" id="rt-decline" type="button">Decline</button></div></div><div id="rt-tools" class="rt-trace"></div>
+            <p class="muted">No appointment, order, ticket or human handoff is executed in a real business system. Confirmations update only this in-memory practice ledger.</p></section>
+          </article>
+        </div>
+        <article class="card">
+          <div class="card-heading"><h2>04 / This tab · observed performance</h2><span class="tag">Measured events</span></div>
+          <p class="muted">Timing is observed at browser/provider boundaries. TTS start is the browser onstart event, not a physical audible measurement. The cancellation timer measures local abort/cancel dispatch, not confirmed provider-side stop or acoustic silence.</p>
+          <div class="rt-kpis" id="rt-kpis"></div>
+          <div class="rt-scroll"><table class="rt-table"><caption>Most recent turns (up to 12)</caption><thead><tr><th>Turn</th><th>Input</th><th>STT final</th><th>Planner</th><th>LLM TTFT</th><th>Client first text</th><th>Speech start</th><th>End→speech</th><th>Stream total</th><th>Cancel dispatch</th></tr></thead><tbody id="rt-metrics"></tbody></table></div>
+          <p class="muted" id="rt-token-note">Provider token usage and cost appear only when reported.</p>
+        </article>
+        <article class="card">
+          <div class="card-heading"><h2>05 / Reproducible benchmark</h2><span class="tag" id="rt-bench-state">Loading</span></div><p class="muted" id="rt-bench-provenance">Metrics must identify actual audio vs. mocked tests. Missing results are unavailable, not zero.</p>
+          <div class="rt-kpis" id="rt-bench-kpis"></div>
+          <div class="rt-scroll"><table class="rt-table"><caption>Language-wise speech recognition results</caption><thead><tr><th>Language</th><th>Audio samples</th><th>WER ↓</th><th>CER ↓</th><th>STT P50</th><th>STT P95</th><th>Local language detection</th></tr></thead><tbody id="rt-bench-languages"></tbody></table></div>
+          <section id="rt-local-proxies" hidden aria-labelledby="rt-local-proxy-title"><div class="card-heading"><h2 id="rt-local-proxy-title">Local components · not acoustic latency</h2><span class="tag">Separate provenance</span></div><div class="rt-kpis" id="rt-local-proxy-kpis"></div><p class="muted" id="rt-local-proxy-notes"></p></section>
+          <section id="rt-hosted-benchmark" hidden aria-labelledby="rt-hosted-title"><div class="card-heading"><h2 id="rt-hosted-title">Hosted model · typed evaluation sample</h2><span class="tag">Separate from speech</span></div><p class="muted" id="rt-hosted-provenance"></p><div class="rt-kpis" id="rt-hosted-kpis"></div><p class="muted" id="rt-hosted-notes"></p></section>
+          <p class="notice" id="rt-bench-note">Local audio and actual hosted model latency are separate from native browser/device performance. Performance targets: response P50 &lt;1.5s, P95 &lt;2.5s, barge-in &lt;250ms. Not guaranteed.</p>
+        </article>
+      </section>
+
     </main>
   </div>
 
@@ -518,6 +595,7 @@ body{background:radial-gradient(ellipse at 73% -10%,#204256 0,transparent 48%),r
   if(!data.profile)$("login-dialog").showModal();
 })();
   </script>
+<script type="module" src="./voice/app.mjs"></script>
 </body>
 </html>
 

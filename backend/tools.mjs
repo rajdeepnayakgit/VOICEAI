@@ -1,0 +1,83 @@
+/** Immutable, fictional business tools. The model only selects an allowlisted
+ * name; all arguments are extracted from bounded user context and validated
+ * by the Worker, never from arbitrary model output. No I/O or real writes. */
+export const TOOL_NAMES=Object.freeze(['appointment_booking','product_enquiry','customer_support','order_tracking','human_handoff']);
+const CATALOG=Object.freeze({headphones:'Demo wireless headphones: ₹1,499; stock available.',speaker:'Demo Bluetooth speaker: ₹1,999; stock available.',charger:'Demo USB-C charger: ₹599; stock available.'});
+const ORDERS=Object.freeze({'VA-1001':'Demo order VA-1001: packed; awaiting dispatch.','VA-1002':'Demo order VA-1002: dispatched; estimated delivery in two demo business days.','VA-1003':'Demo order VA-1003: delivered.'});
+const SUPPORT=Object.freeze({returns:'Demo return policy: request a return within seven days of delivery; no return is actually processed here.',warranty:'Demo warranty policy: one year for manufacturing defects.',delivery:'Demo delivery policy: estimated three to five business days; no real shipment exists.',payment:'This sandbox does not accept payments, card data or bank details. No charge is made.',general:'Fictional support desk: describe an order, product, return or appointment issue; a demo handoff can be proposed.'});
+export const DAYS=['today','tomorrow','monday','tuesday','wednesday','thursday','friday','saturday'];
+export const SLOTS=['morning','afternoon','evening','10:00','11:00','14:00','15:00','16:00'];
+export function normalize(text){return String(text??'').normalize('NFKC').toLowerCase().replace(/[\u200b-\u200d\u2060\ufeff]/g,'').replace(/[०-९]/g,c=>String(c.charCodeAt(0)-0x966)).replace(/[୦-୯]/g,c=>String(c.charCodeAt(0)-0xb66));}
+export function validDay(x){if(DAYS.includes(x))return true;if(typeof x!=='string'||!/^(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(x))return false;const d=new Date(x+'T00:00:00Z');return Number.isFinite(d.valueOf())&&d.toISOString().slice(0,10)===x;}
+const LANG_DAY=[['today',/\btoday\b|आज|ଆଜି/u],['tomorrow',/\btomorrow\b|कल|ଆସନ୍ତାକାଲି|କାଲି/u],['monday',/\bmonday\b|सोमवार|ସୋମବାର/u],['tuesday',/\btuesday\b|मंगलवार|ମଙ୍ଗଳବାର/u],['wednesday',/\bwednesday\b|बुधवार|ବୁଧବାର/u],['thursday',/\bthursday\b|गुरुवार|ବୃହସ୍ପତିବାର/u],['friday',/\bfriday\b|शुक्रवार|ଶୁକ୍ରବାର/u],['saturday',/\bsaturday\b|शनिवार|ଶନିବାର/u]];
+function extractDay(t){const found=t.match(/\b20\d{2}-\d{2}-\d{2}\b/)?.[0];if(found)return validDay(found)?found:undefined;return LANG_DAY.find(([,pattern])=>pattern.test(t))?.[0]}
+function extractSlot(t){
+ const time=t.match(/(?:^|[^\d])(10|11|14|15|16):00(?:$|[^\d])/)?.[1];if(time)return time+':00';
+ const am=t.match(/\b(10|11)\s*(?:a\.?m\.?|am)\b/)?.[1];if(am)return am+':00';
+ const pm=t.match(/\b([234])\s*(?:p\.?m\.?|pm)\b/)?.[1];if(pm)return String(Number(pm)+12)+':00';
+ if(/(?:सुबह|ସକାଳେ?)\s*(?:10|दस|ଦଶ)\s*(?:बजे|ଟା)?/u.test(t))return '10:00';
+ if(/(?:सुबह|ସକାଳେ?)\s*(?:11|ग्यारह|ଏଗାର)\s*(?:बजे|ଟା)?/u.test(t))return '11:00';
+ if(/\b(?:morning|forenoon)\b|सुबह|सवेरे|ସକାଳ/u.test(t))return 'morning';
+ if(/\b(?:afternoon|noon)\b|दोपहर|ମଧ୍ୟାହ୍ନ|ଅପରାହ୍ନ|ଦିପହର/u.test(t))return 'afternoon';
+ if(/\b(?:evening)\b|शाम|ସନ୍ଧ୍ୟା/u.test(t))return 'evening';
+}
+function findProduct(t){if(/\b(?:headphones?|headsets?|earphones?|earbuds?)\b|हेडफोन|हेडफ़ोन|इयरफोन|ହେଡଫୋନ|ହେଡ଼ଫୋନ|ଇୟରଫୋନ/u.test(t))return 'headphones';if(/\b(?:speakers?|bluetooth speaker)\b|स्पीकर|ସ୍ପିକର/u.test(t))return 'speaker';if(/\b(?:chargers?|usb.c|charging adapter)\b|चार्जर|ଚାର୍ଜର/u.test(t))return 'charger';return 'catalog';}
+function findSupport(t){if(/\b(?:returns?|refunds?|exchange|replace)\b|वापस|रिफंड|रिटर्न|ଫେରସ୍ତ|ରିଫଣ୍ଡ|ବଦଳ/u.test(t))return 'returns';if(/\b(?:warranty|guarantee)\b|वारंटी|गारंटी|ୱାରେଣ୍ଟି|ଵାରେଣ୍ଟି|ଗ୍ୟାରେଣ୍ଟି/u.test(t))return 'warranty';if(/\b(?:delivery|shipping)\b|डिलीवरी|वितरण|ଡେଲିଭରି|ବିତରଣ/u.test(t))return 'delivery';if(/\b(?:payment|charge|charged|card|bill)\b|भुगतान|पेमेंट|भुगत|ପେମେଣ୍ଟ|ଦେୟ|ପରିଶୋଧ/u.test(t))return 'payment';return 'general';}
+// Explicit negative action instructions suppress the proposal route. Read-only
+// intents elsewhere in the same utterance can still be handled normally.
+function negatesAction(t,name){
+ const human=name==='human_handoff';
+ const target=human?'(?:human|person|representative|supervisor|manager|transfer|handoff|escalate|live agent|agent)':'(?:book|appointment|schedule|reservation|meeting|consultation)';
+ const en=new RegExp('(?:\\b(?:do not|don[’\']t|dont|never|not|no|cancel|stop)\\b)[^.!?;]{0,38}\\b'+target+'\\b','iu');
+ const hi=human?/(?:इंसान|मानव|प्रतिनिधि|मैनेजर|ट्रांसफर).{0,22}(?:मत|नहीं)|(?:मत|नहीं).{0,18}(?:इंसान|मानव|प्रतिनिधि|मैनेजर|ट्रांसफर)/u:/(?:अपॉइंटमेंट|बुकिंग|बुक कर|मुलाकात|नियुक्ति).{0,22}(?:मत|नहीं|रद्द)|(?:मत|नहीं|रद्द).{0,18}(?:अपॉइंटमेंट|बुकिंग|बुक कर|मुलाकात|नियुक्ति)/u;
+ const or=human?/(?:ମଣିଷ|ପ୍ରତିନିଧି|ମ୍ୟାନେଜର|କର୍ମଚାରୀ).{0,22}(?:ନାହିଁ|ନୁହେଁ|କରନ୍ତୁ ନାହିଁ)|(?:ନାହିଁ|ନୁହେଁ).{0,18}(?:ମଣିଷ|ପ୍ରତିନିଧି|ମ୍ୟାନେଜର|କର୍ମଚାରୀ)/u:/(?:ଆପଏଣ୍ଟମେଣ୍ଟ|ବୁକ|ସାକ୍ଷାତ|ନିଯୁକ୍ତି).{0,22}(?:ନାହିଁ|ନୁହେଁ|ବାତିଲ)|(?:ନାହିଁ|ନୁହେଁ|ବାତିଲ).{0,18}(?:ଆପଏଣ୍ଟମେଣ୍ଟ|ବୁକ|ସାକ୍ଷାତ|ନିଯୁକ୍ତି)/u;
+ return en.test(t)||hi.test(t)||or.test(t);
+}
+export function inferIntent(text){const t=normalize(text);
+ if(!negatesAction(t,'human_handoff')&&/\b(?:human|representative|supervisor|manager|live agent|real agent|person|handoff|hand off|escalate|transfer me|someone real)\b|मानव|इंसान|इन्सान|प्रतिनिधि|मैनेजर|अधिकारी|ମଣିଷ|ଲୋକଙ୍କ ସହ|ପ୍ରତିନିଧି|ମ୍ୟାନେଜର|କର୍ମଚାରୀ|ଅଧିକାରୀ/u.test(t))return 'human_handoff';
+ if(!negatesAction(t,'appointment_booking')&&/\b(?:appointments?|reservations?|book(?:ing)?|schedule|meetings?|consultation)\b|अपॉइंटमेंट|अपॉइंटमेन्ट|नियुक्ति|बुकिंग|बुक कर|मुलाकात|समय तय|ଆପଏଣ୍ଟମେଣ୍ଟ|ଆପଏଣ୍ଟମେନ୍ଟ|ଆପଏଣ୍ଟମେଣ୍ଟ|ବୁକିଂ|ବୁକ କର|ସାକ୍ଷାତ|ନିଯୁକ୍ତି|ସମୟ ଧାର୍ଯ୍ୟ/u.test(t))return 'appointment_booking';
+ if(/\bva\s*[- ]?\s*100[123]\b|\b(?:track|tracking|where is|status of|order status|shipment status|has .* shipped|my parcel|my shipment)\b|ट्रैक|स्थिति|स्टेटस|कहाँ है|कहां है|ଭିତରେ କେଉଁଠି|କେଉଁଠି|ଟ୍ରାକ|ସ୍ଥିତି|ଷ୍ଟାଟସ/u.test(t))return 'order_tracking';
+ if(findSupport(t)!=='general'||/\b(?:support|help|issue|broken|defective|problem|complaint|not working|damaged|trouble)\b|सहायता|सपोर्ट|समस्या|शिकायत|मदद|खराब|सहाय|ସହାୟତା|ସପୋର୍ଟ|ସମସ୍ୟା|ଅଭିଯୋଗ|ସାହାଯ୍ୟ|ଖରାପ/u.test(t))return 'customer_support';
+ if(/\b(?:orders?|parcel|shipments?)\b|ऑर्डर|आर्डर|पार्सल|अर्डर|ଅର୍ଡର|ପାର୍ସଲ|ପାର୍ସେଲ/u.test(t))return 'order_tracking';
+ if(findProduct(t)!=='catalog'||/\b(?:products?|catalog|catalogue|price|cost|how much|stock|availability|available|sell|buy)\b|उत्पाद|प्रोडक्ट|कीमत|दाम|स्टॉक|मूल्य|कितने का|कितना है|उपलब्ध|ଉତ୍ପାଦ|ପ୍ରଡକ୍ଟ|ଦାମ|ମୂଲ୍ୟ|ଷ୍ଟକ|ଉପଲବ୍ଧ|ମିଳିବ/u.test(t))return 'product_enquiry';
+ return null;
+}
+function lastUsers(history){return Array.isArray(history)?history.filter(x=>x?.role==='user'&&typeof x.content==='string').slice(-3).reverse().map(x=>normalize(x.content)):[];}
+function contextualIntent(text,history){const latest=normalize(text),direct=inferIntent(latest);if(direct)return direct;
+ if(!negatesAction(latest,'appointment_booking')&&(extractDay(latest)||extractSlot(latest)||/^\s*(?:yes|okay|ok|please|sure|हाँ|हां|ठीक|ହଁ|ଠିକ)\s*[.!।]?$/u.test(latest))){const previous=lastUsers(history).map(inferIntent).find(Boolean);if(previous==='appointment_booking')return previous;}
+ return null;
+}
+function contextFields(name,text,history){const latest=normalize(text),previous=lastUsers(history);const related=[];for(const p of previous){const type=inferIntent(p);if(type&&type!==name)break;related.push(p);if(type===name)break;}return [latest,...related]}
+export function validateIntent(value){if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==1||!Object.hasOwn(value,'name'))return null;return value.name==='none'||TOOL_NAMES.includes(value.name)?value.name:null;}
+export function validateArgs(name,args){if(!args||typeof args!=='object'||Array.isArray(args))return false;const keys=Object.keys(args);
+ if(name==='appointment_booking')return keys.every(k=>['day','slot'].includes(k))&&(!Object.hasOwn(args,'day')||validDay(args.day))&&(!Object.hasOwn(args,'slot')||SLOTS.includes(args.slot));
+ if(keys.length!==1)return false;
+ if(name==='product_enquiry')return Object.hasOwn(args,'product')&&['headphones','speaker','charger','catalog'].includes(args.product);
+ if(name==='customer_support')return Object.hasOwn(args,'category')&&Object.hasOwn(SUPPORT,args.category);
+ if(name==='order_tracking')return Object.hasOwn(args,'orderId')&&(['VA-1001','VA-1002','VA-1003','unknown'].includes(args.orderId));
+ if(name==='human_handoff')return Object.hasOwn(args,'channel')&&args.channel==='sandbox';return false;
+}
+export function executeTool(name,args){if(!validateArgs(name,args))throw new TypeError('Invalid sandbox tool arguments');
+ if(name==='appointment_booking'){
+  if(!args.day||!args.slot)return {name,status:'needs_input',args,result:'Demo appointment needs a supported day and time slot (morning, afternoon, evening, 10:00, 11:00, 14:00, 15:00 or 16:00). Nothing booked.',requiresConfirmation:false};
+  return {name,status:'proposed',args,result:`Demo appointment proposal: ${args.day} at ${args.slot}. Confirm locally to record this fictional proposal. No real booking.`,requiresConfirmation:true};
+ }
+ if(name==='product_enquiry')return {name,status:'read',args,result:args.product==='catalog'?Object.values(CATALOG).join(' '):CATALOG[args.product],requiresConfirmation:false};
+ if(name==='customer_support')return {name,status:'read',args,result:SUPPORT[args.category],requiresConfirmation:false};
+ if(name==='order_tracking')return {name,status:args.orderId==='unknown'?'needs_input':'read',args,result:args.orderId==='unknown'?'Use fictional order ID VA-1001, VA-1002 or VA-1003. Do not enter a real order number.':ORDERS[args.orderId],requiresConfirmation:false};
+ return {name,status:'proposed',args,result:'Propose a fictional human handoff. Confirm locally to record it; no actual person or telephone is contacted.',requiresConfirmation:true};
+}
+export function resolveTool(name,text,history=[]){if(!TOOL_NAMES.includes(name))return null;const fields=contextFields(name,text,history);const latest=fields[0],joined=fields.join(' ');
+ // For a side-effect-like proposal, require explicit user evidence of the
+ // requested action (or an appointment date/time follow-up in context).
+ if((name==='appointment_booking'||name==='human_handoff')&&contextualIntent(text,history)!==name)return null;
+ let args;
+ if(name==='appointment_booking'){
+   const day=fields.map(extractDay).find(Boolean),slot=fields.map(extractSlot).find(Boolean);args={...(day?{day}:{}),...(slot?{slot}:{})};
+ }else if(name==='product_enquiry'){const product=fields.map(findProduct).find(p=>p!=='catalog')||'catalog';args={product};}
+ else if(name==='order_tracking'){const id=joined.match(/\bva\s*[- ]?\s*(100[123])\b/)?.[1];args={orderId:id?'VA-'+id:'unknown'};}
+ else if(name==='customer_support'){args={category:fields.map(findSupport).find(p=>p!=='general')||'general'};}
+ else{args={channel:'sandbox'};}
+ return executeTool(name,args);
+}
+export function routeTool(text,history=[]){return resolveTool(contextualIntent(text,history),text,history)}

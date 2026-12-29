@@ -1,0 +1,7 @@
+# Run in a dedicated virtual environment; optional offline speech evaluation only.
+faster-whisper==1.2.1
+ctranslate2==4.6.0
+huggingface-hub==0.36.0
+av==19.1.0
+pyarrow==25.0.1
+numpy==2.6.0

@@ -1,0 +1,14 @@
+{
+  "name": "voiceai-realtime",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "eval": "node benchmark/run_tools.mjs && node benchmark/check-tools.mjs"
+  }
+}

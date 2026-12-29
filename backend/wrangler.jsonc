@@ -1,0 +1,12 @@
+{
+  "name": "voiceai-realtime",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": true,
+  "ai": {"binding": "AI"},
+  "durable_objects": {"bindings": [{"name": "BUDGET", "class_name": "DailyBudget"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["DailyBudget"]}],
+  "ratelimits": [{"name": "RATE_LIMITER", "namespace_id": "104241", "simple": {"limit": 6, "period": 60}}],
+  "observability": {"enabled": false},
+  "upload_source_maps": false
+}

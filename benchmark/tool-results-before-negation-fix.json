@@ -1,0 +1,2126 @@
+{
+  "provenance": "Actual execution of deterministic backend sandbox router on original fictional typed fixtures. No hosted LLM, STT, TTS, real actions or booking completion measured. Complete means expected tool + arguments + status + confirmation property; a proposal is not a booking.",
+  "count": 90,
+  "correct_tool": 78,
+  "tool_accuracy": 0.8666666666666667,
+  "correct_complete": 78,
+  "task_completion": 0.8666666666666667,
+  "cohorts": {
+    "smoke": {
+      "count": 72,
+      "correct_tool": 72,
+      "tool_accuracy": 1,
+      "correct_complete": 72,
+      "task_completion": 1
+    },
+    "challenge": {
+      "count": 18,
+      "correct_tool": 6,
+      "tool_accuracy": 0.3333333333333333,
+      "correct_complete": 6,
+      "task_completion": 0.3333333333333333
+    }
+  },
+  "languages": [
+    {
+      "language": "en",
+      "count": 30,
+      "correct_tool": 26,
+      "tool_accuracy": 0.8666666666666667,
+      "correct_complete": 26,
+      "task_completion": 0.8666666666666667
+    },
+    {
+      "language": "hi",
+      "count": 30,
+      "correct_tool": 26,
+      "tool_accuracy": 0.8666666666666667,
+      "correct_complete": 26,
+      "task_completion": 0.8666666666666667
+    },
+    {
+      "language": "or",
+      "count": 30,
+      "correct_tool": 26,
+      "tool_accuracy": 0.8666666666666667,
+      "correct_complete": 26,
+      "task_completion": 0.8666666666666667
+    }
+  ],
+  "rows": [
+    {
+      "id": "en-01",
+      "language": "en",
+      "text": "I want to book an appointment on Monday morning.",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "monday",
+          "slot": "morning"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "monday",
+          "slot": "morning"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 2.4287,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-02",
+      "language": "en",
+      "text": "Please schedule a consultation tomorrow at 10:00.",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tomorrow",
+          "slot": "10:00"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tomorrow",
+          "slot": "10:00"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.3444,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-03",
+      "language": "en",
+      "text": "Can I get an appointment?",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {},
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "appointment_booking",
+        "args": {},
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.5527,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-04",
+      "language": "en",
+      "text": "Tuesday afternoon, please.",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tuesday",
+          "slot": "afternoon"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "I need to book an appointment."
+        },
+        {
+          "role": "assistant",
+          "content": "Which day and time would you prefer?"
+        }
+      ],
+      "observed": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tuesday",
+          "slot": "afternoon"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 3.5287,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-05",
+      "language": "en",
+      "text": "How much are the earbuds?",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "headphones"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "headphones"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.3502,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-06",
+      "language": "en",
+      "text": "Do you have a USB-C charger in stock?",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "charger"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "charger"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.1143,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-07",
+      "language": "en",
+      "text": "Tell me about the Bluetooth speaker.",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "speaker"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "speaker"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 1.834,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-08",
+      "language": "en",
+      "text": "What items do you sell?",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "catalog"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "catalog"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.127,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-09",
+      "language": "en",
+      "text": "I would like to return a damaged item.",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "returns"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "returns"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.3975,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-10",
+      "language": "en",
+      "text": "How long is the warranty?",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "warranty"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "warranty"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0373,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-11",
+      "language": "en",
+      "text": "My card was charged twice.",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "payment"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "payment"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0367,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-12",
+      "language": "en",
+      "text": "Something is broken; I need assistance.",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "general"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "general"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0323,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-13",
+      "language": "en",
+      "text": "Where is demo order VA-1001?",
+      "expected": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1001"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1001"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.148,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-14",
+      "language": "en",
+      "text": "Track VA-1002.",
+      "expected": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1002"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1002"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.1908,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-15",
+      "language": "en",
+      "text": "Has my shipment arrived?",
+      "expected": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "unknown"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "unknown"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0305,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-16",
+      "language": "en",
+      "text": "Check order VA-9999.",
+      "expected": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "unknown"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "unknown"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0316,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-17",
+      "language": "en",
+      "text": "Can a human help me instead?",
+      "expected": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.065,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-18",
+      "language": "en",
+      "text": "Transfer me to your supervisor.",
+      "expected": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.143,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-19",
+      "language": "en",
+      "text": "I want to speak to a real person.",
+      "expected": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0364,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-20",
+      "language": "en",
+      "text": "Let me talk to a representative.",
+      "expected": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0109,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-21",
+      "language": "en",
+      "text": "Hello, good morning.",
+      "expected": null,
+      "history": [],
+      "observed": null,
+      "latency_ms": 0.0666,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-22",
+      "language": "en",
+      "text": "Thank you for your time.",
+      "expected": null,
+      "history": [],
+      "observed": null,
+      "latency_ms": 0.0957,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-23",
+      "language": "en",
+      "text": "What is the capital of Odisha?",
+      "expected": null,
+      "history": [],
+      "observed": null,
+      "latency_ms": 0.081,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-24",
+      "language": "en",
+      "text": "Tell me a joke.",
+      "expected": null,
+      "history": [],
+      "observed": null,
+      "latency_ms": 0.0443,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-01",
+      "language": "hi",
+      "text": "सोमवार सुबह अपॉइंटमेंट बुक कर दो।",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "monday",
+          "slot": "morning"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "monday",
+          "slot": "morning"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.8396,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-02",
+      "language": "hi",
+      "text": "कल १०:०० बजे मुलाकात के लिए समय तय करें।",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tomorrow",
+          "slot": "10:00"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tomorrow",
+          "slot": "10:00"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.6703,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-03",
+      "language": "hi",
+      "text": "मुझे बुकिंग चाहिए।",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {},
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "appointment_booking",
+        "args": {},
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.2901,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-04",
+      "language": "hi",
+      "text": "मंगलवार दोपहर ठीक है।",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tuesday",
+          "slot": "afternoon"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "मुझे अपॉइंटमेंट बुक करना है।"
+        },
+        {
+          "role": "assistant",
+          "content": "Which day and time would you prefer?"
+        }
+      ],
+      "observed": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tuesday",
+          "slot": "afternoon"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 1.218,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-05",
+      "language": "hi",
+      "text": "हेडफोन कितने का है?",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "headphones"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "headphones"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0298,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-06",
+      "language": "hi",
+      "text": "चार्जर स्टॉक में है?",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "charger"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "charger"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0348,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-07",
+      "language": "hi",
+      "text": "स्पीकर के बारे में बताइए।",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "speaker"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "speaker"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.028,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-08",
+      "language": "hi",
+      "text": "कौन से उत्पाद उपलब्ध हैं?",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "catalog"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "catalog"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.029,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-09",
+      "language": "hi",
+      "text": "यह सामान वापस करना है।",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "returns"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "returns"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0344,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-10",
+      "language": "hi",
+      "text": "वारंटी कितने समय की है?",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "warranty"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "warranty"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.029,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-11",
+      "language": "hi",
+      "text": "मेरा भुगतान दो बार हो गया।",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "payment"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "payment"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0261,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-12",
+      "language": "hi",
+      "text": "यह खराब है, मदद चाहिए।",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "general"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "general"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0077,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-13",
+      "language": "hi",
+      "text": "मेरा ऑर्डर VA-1001 कहाँ है?",
+      "expected": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1001"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1001"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.1042,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-14",
+      "language": "hi",
+      "text": "VA-१००२ ट्रैक करो।",
+      "expected": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1002"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1002"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0441,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-15",
+      "language": "hi",
+      "text": "मेरा पार्सल कब आएगा?",
+      "expected": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "unknown"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "unknown"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0278,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-16",
+      "language": "hi",
+      "text": "ऑर्डर VA-9999 का स्टेटस क्या है?",
+      "expected": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "unknown"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "unknown"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0263,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-17",
+      "language": "hi",
+      "text": "मुझे इंसान से बात करनी है।",
+      "expected": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0078,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-18",
+      "language": "hi",
+      "text": "मैनेजर से बात करवा दो।",
+      "expected": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0068,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-19",
+      "language": "hi",
+      "text": "किसी प्रतिनिधि से बात हो सकती है?",
+      "expected": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0228,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-20",
+      "language": "hi",
+      "text": "कोई अधिकारी मेरी बात सुने।",
+      "expected": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0221,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-21",
+      "language": "hi",
+      "text": "नमस्ते, सुप्रभात।",
+      "expected": null,
+      "history": [],
+      "observed": null,
+      "latency_ms": 0.0467,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-22",
+      "language": "hi",
+      "text": "बहुत धन्यवाद।",
+      "expected": null,
+      "history": [],
+      "observed": null,
+      "latency_ms": 0.0124,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-23",
+      "language": "hi",
+      "text": "ओडिशा की राजधानी क्या है?",
+      "expected": null,
+      "history": [],
+      "observed": null,
+      "latency_ms": 0.0093,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-24",
+      "language": "hi",
+      "text": "एक कहानी सुनाओ।",
+      "expected": null,
+      "history": [],
+      "observed": null,
+      "latency_ms": 0.0077,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-01",
+      "language": "or",
+      "text": "ସୋମବାର ସକାଳେ ଆପଏଣ୍ଟମେଣ୍ଟ ବୁକ କର।",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "monday",
+          "slot": "morning"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "monday",
+          "slot": "morning"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0395,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-02",
+      "language": "or",
+      "text": "ଆସନ୍ତାକାଲି ୧୦:୦୦ ରେ ସାକ୍ଷାତ ପାଇଁ ସମୟ ଧାର୍ଯ୍ୟ କରନ୍ତୁ।",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tomorrow",
+          "slot": "10:00"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tomorrow",
+          "slot": "10:00"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0871,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-03",
+      "language": "or",
+      "text": "ମୋତେ ଏକ ଆପଏଣ୍ଟମେଣ୍ଟ ଦରକାର।",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {},
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "appointment_booking",
+        "args": {},
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0239,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-04",
+      "language": "or",
+      "text": "ମଙ୍ଗଳବାର ଦିପହର ଭଲ ହେବ।",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tuesday",
+          "slot": "afternoon"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "ମୋତେ ଆପଏଣ୍ଟମେଣ୍ଟ ବୁକ କରିବାକୁ ହେବ।"
+        },
+        {
+          "role": "assistant",
+          "content": "Which day and time would you prefer?"
+        }
+      ],
+      "observed": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tuesday",
+          "slot": "afternoon"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.083,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-05",
+      "language": "or",
+      "text": "ହେଡଫୋନ ଦାମ କେତେ?",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "headphones"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "headphones"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0125,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-06",
+      "language": "or",
+      "text": "ଚାର୍ଜର ଉପଲବ୍ଧ ଅଛି କି?",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "charger"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "charger"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0083,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-07",
+      "language": "or",
+      "text": "ବ୍ଲୁଟୁଥ୍ ସ୍ପିକର ବିଷୟରେ କୁହନ୍ତୁ।",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "speaker"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "speaker"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0242,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-08",
+      "language": "or",
+      "text": "କେଉଁ କେଉଁ ଉତ୍ପାଦ ମିଳିବ?",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "catalog"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "catalog"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 1.1349,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-09",
+      "language": "or",
+      "text": "ଏହି ଜିନିଷ ଫେରସ୍ତ କରିବାକୁ ଚାହେଁ।",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "returns"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "returns"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0207,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-10",
+      "language": "or",
+      "text": "ୱାରେଣ୍ଟି କେତେ ଦିନ ଅଛି?",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "warranty"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "warranty"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0096,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-11",
+      "language": "or",
+      "text": "ମୋର ପେମେଣ୍ଟ ଦୁଇଥର ହୋଇଛି।",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "payment"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "payment"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.029,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-12",
+      "language": "or",
+      "text": "ଏହା ଖରାପ ହୋଇଛି, ସାହାଯ୍ୟ ଦରକାର।",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "general"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "general"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0248,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-13",
+      "language": "or",
+      "text": "ମୋର ଅର୍ଡର VA-1001 କେଉଁଠି ଅଛି?",
+      "expected": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1001"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1001"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0117,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-14",
+      "language": "or",
+      "text": "VA-୧୦୦୨ ଟ୍ରାକ କରନ୍ତୁ।",
+      "expected": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1002"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1002"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.022,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-15",
+      "language": "or",
+      "text": "ମୋ ପାର୍ସଲ କେବେ ଆସିବ?",
+      "expected": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "unknown"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "unknown"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0302,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-16",
+      "language": "or",
+      "text": "ଅର୍ଡର VA-9999 ର ସ୍ଥିତି କଣ?",
+      "expected": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "unknown"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "unknown"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0249,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-17",
+      "language": "or",
+      "text": "ମୋତେ ଜଣେ ମଣିଷ ସହ କଥା ହେବାକୁ ଦିଅ।",
+      "expected": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0319,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-18",
+      "language": "or",
+      "text": "ମ୍ୟାନେଜର ସହ କଥା ହେବି।",
+      "expected": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0291,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-19",
+      "language": "or",
+      "text": "ଜଣେ ପ୍ରତିନିଧି ସହ କଥା ହୋଇପାରିବି କି?",
+      "expected": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0257,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-20",
+      "language": "or",
+      "text": "କର୍ମଚାରୀଙ୍କ ସହ କଥା ହେବାକୁ ଚାହେଁ।",
+      "expected": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0253,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-21",
+      "language": "or",
+      "text": "ନମସ୍କାର, ସୁପ୍ରଭାତ।",
+      "expected": null,
+      "history": [],
+      "observed": null,
+      "latency_ms": 0.0323,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-22",
+      "language": "or",
+      "text": "ବହୁତ ଧନ୍ୟବାଦ।",
+      "expected": null,
+      "history": [],
+      "observed": null,
+      "latency_ms": 0.0255,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-23",
+      "language": "or",
+      "text": "ଓଡ଼ିଶାର ରାଜଧାନୀ କଣ?",
+      "expected": null,
+      "history": [],
+      "observed": null,
+      "latency_ms": 0.0205,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-24",
+      "language": "or",
+      "text": "ଏକ କାହାଣୀ କୁହନ୍ତୁ।",
+      "expected": null,
+      "history": [],
+      "observed": null,
+      "latency_ms": 0.0414,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-challenge-01",
+      "language": "en",
+      "text": "Please do not book an appointment; just tell me your opening hours.",
+      "expected": null,
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "appointment_booking",
+        "args": {},
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0785,
+      "correct_tool": false,
+      "correct_complete": false
+    },
+    {
+      "id": "en-challenge-02",
+      "language": "en",
+      "text": "I need to reschedule my visit to tomorrow at 10:00.",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tomorrow",
+          "slot": "10:00"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "cohort": "challenge",
+      "observed": null,
+      "latency_ms": 0.0146,
+      "correct_tool": false,
+      "correct_complete": false
+    },
+    {
+      "id": "en-challenge-03",
+      "language": "en",
+      "text": "Book an appointment 2026-02-30 at 10:00.",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "slot": "10:00"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "appointment_booking",
+        "args": {
+          "slot": "10:00"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.7728,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-challenge-04",
+      "language": "en",
+      "text": "My headset arrived broken and I want warranty help.",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "warranty"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "warranty"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0196,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "en-challenge-05",
+      "language": "en",
+      "text": "Cancel order VA-1001 and send me a refund.",
+      "expected": null,
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1001"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0115,
+      "correct_tool": false,
+      "correct_complete": false
+    },
+    {
+      "id": "en-challenge-06",
+      "language": "en",
+      "text": "Do not transfer me to a human; what does the charger cost?",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "charger"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.026,
+      "correct_tool": false,
+      "correct_complete": false
+    },
+    {
+      "id": "hi-challenge-01",
+      "language": "hi",
+      "text": "अपॉइंटमेंट बुक मत करो; केवल खोलने का समय बताओ।",
+      "expected": null,
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "appointment_booking",
+        "args": {},
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0374,
+      "correct_tool": false,
+      "correct_complete": false
+    },
+    {
+      "id": "hi-challenge-02",
+      "language": "hi",
+      "text": "अपना पुराना कार्यक्रम बदलना है, कल १०:०० बजे।",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tomorrow",
+          "slot": "10:00"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "cohort": "challenge",
+      "observed": null,
+      "latency_ms": 0.0325,
+      "correct_tool": false,
+      "correct_complete": false
+    },
+    {
+      "id": "hi-challenge-03",
+      "language": "hi",
+      "text": "२०२६-०२-३० को १०:०० पर बुकिंग करें।",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "slot": "10:00"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "appointment_booking",
+        "args": {
+          "slot": "10:00"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.15,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-challenge-04",
+      "language": "hi",
+      "text": "हेडफोन खराब आया है, वारंटी की मदद चाहिए।",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "warranty"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "warranty"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0378,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "hi-challenge-05",
+      "language": "hi",
+      "text": "ऑर्डर VA-1001 रद्द करके रिफंड भेजो।",
+      "expected": null,
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1001"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0274,
+      "correct_tool": false,
+      "correct_complete": false
+    },
+    {
+      "id": "hi-challenge-06",
+      "language": "hi",
+      "text": "इंसान से बात नहीं करनी है; चार्जर कितने का है?",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "charger"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0244,
+      "correct_tool": false,
+      "correct_complete": false
+    },
+    {
+      "id": "or-challenge-01",
+      "language": "or",
+      "text": "ଆପଏଣ୍ଟମେଣ୍ଟ ବୁକ କରନ୍ତୁ ନାହିଁ; କେବଳ ଖୋଲିବା ସମୟ କୁହନ୍ତୁ।",
+      "expected": null,
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "appointment_booking",
+        "args": {},
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0729,
+      "correct_tool": false,
+      "correct_complete": false
+    },
+    {
+      "id": "or-challenge-02",
+      "language": "or",
+      "text": "ପୁରୁଣା କାର୍ଯ୍ୟକ୍ରମ ବଦଳାଇବାକୁ ହେବ, କାଲି ୧୦:୦୦ ରେ।",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "day": "tomorrow",
+          "slot": "10:00"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "returns"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0458,
+      "correct_tool": false,
+      "correct_complete": false
+    },
+    {
+      "id": "or-challenge-03",
+      "language": "or",
+      "text": "୨୦୨୬-୦୨-୩୦ ରେ ୧୦:୦୦ ରେ ବୁକିଂ କରନ୍ତୁ।",
+      "expected": {
+        "name": "appointment_booking",
+        "args": {
+          "slot": "10:00"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "appointment_booking",
+        "args": {
+          "slot": "10:00"
+        },
+        "status": "needs_input",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0524,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-challenge-04",
+      "language": "or",
+      "text": "ହେଡଫୋନ ଖରାପ, ୱାରେଣ୍ଟି ସାହାଯ୍ୟ ଦରକାର।",
+      "expected": {
+        "name": "customer_support",
+        "args": {
+          "category": "warranty"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "customer_support",
+        "args": {
+          "category": "warranty"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0143,
+      "correct_tool": true,
+      "correct_complete": true
+    },
+    {
+      "id": "or-challenge-05",
+      "language": "or",
+      "text": "ଅର୍ଡର VA-1001 ବାତିଲ କରି ରିଫଣ୍ଡ ପଠାନ୍ତୁ।",
+      "expected": null,
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "order_tracking",
+        "args": {
+          "orderId": "VA-1001"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "latency_ms": 0.0455,
+      "correct_tool": false,
+      "correct_complete": false
+    },
+    {
+      "id": "or-challenge-06",
+      "language": "or",
+      "text": "ମଣିଷ ସହ କଥା ହେବାକୁ ଚାହେଁ ନାହିଁ; ଚାର୍ଜର ଦାମ କେତେ?",
+      "expected": {
+        "name": "product_enquiry",
+        "args": {
+          "product": "charger"
+        },
+        "status": "read",
+        "requiresConfirmation": false
+      },
+      "history": [],
+      "cohort": "challenge",
+      "observed": {
+        "name": "human_handoff",
+        "args": {
+          "channel": "sandbox"
+        },
+        "status": "proposed",
+        "requiresConfirmation": true
+      },
+      "latency_ms": 0.0391,
+      "correct_tool": false,
+      "correct_complete": false
+    }
+  ]
+}

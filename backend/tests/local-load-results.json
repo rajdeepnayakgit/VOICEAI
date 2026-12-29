@@ -1,0 +1,93 @@
+{
+  "evidence": "actual local loopback HTTP timing; MOCK AI and safety-limit bindings, not hosted LLM or speech latency",
+  "node": "v24.24.0",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "artificial_provider_delay_ms": {
+    "planner": 5,
+    "first_delta": 8,
+    "second_delta": 12
+  },
+  "scenarios": [
+    {
+      "name": "baseline distinct fictional clients",
+      "requests": 24,
+      "concurrency": 4,
+      "duration_seconds": 0.396,
+      "requests_per_second": 60.56,
+      "completed_streams": 24,
+      "expected_throttled": 0,
+      "unexpected_failures": 0,
+      "rate_limit_rejections": 0,
+      "daily_limit_rejections": 0,
+      "completed_latency_ms": {
+        "p50": 47.26,
+        "p95": 152.53,
+        "p99": 154.09
+      },
+      "first_visible_delta_ms": {
+        "p50": 28.35,
+        "p95": 114.31
+      },
+      "server_generation_ttft_ms": {
+        "p50": 10,
+        "p95": 21
+      },
+      "dailyAccepted": 24,
+      "modelCalls": 48
+    },
+    {
+      "name": "single client per-IP limiter",
+      "requests": 18,
+      "concurrency": 6,
+      "duration_seconds": 0.191,
+      "requests_per_second": 94.48,
+      "completed_streams": 6,
+      "expected_throttled": 12,
+      "unexpected_failures": 0,
+      "rate_limit_rejections": 12,
+      "daily_limit_rejections": 0,
+      "completed_latency_ms": {
+        "p50": 117.81,
+        "p95": 121.89,
+        "p99": 121.89
+      },
+      "first_visible_delta_ms": {
+        "p50": 70.52,
+        "p95": 83.09
+      },
+      "server_generation_ttft_ms": {
+        "p50": 9,
+        "p95": 10
+      },
+      "dailyAccepted": 6,
+      "modelCalls": 12
+    },
+    {
+      "name": "distributed global daily cap",
+      "requests": 45,
+      "concurrency": 8,
+      "duration_seconds": 0.361,
+      "requests_per_second": 124.69,
+      "completed_streams": 40,
+      "expected_throttled": 5,
+      "unexpected_failures": 0,
+      "rate_limit_rejections": 0,
+      "daily_limit_rejections": 5,
+      "completed_latency_ms": {
+        "p50": 70.47,
+        "p95": 84.79,
+        "p99": 85.52
+      },
+      "first_visible_delta_ms": {
+        "p50": 44.86,
+        "p95": 66.66
+      },
+      "server_generation_ttft_ms": {
+        "p50": 13,
+        "p95": 35
+      },
+      "dailyAccepted": 40,
+      "modelCalls": 80
+    }
+  ]
+}
