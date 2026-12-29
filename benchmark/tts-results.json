@@ -1,0 +1,150 @@
+{
+  "provenance": "Actual CPU FFmpeg libflite SLT English synthesis of original fictional response sentences. Offline first 512 PCM bytes returned; includes process startup and synthesis, not first audible speaker output, not deployed Web Speech vendor, and no Hindi/Odia synthesis measurement. No raw audio retained.",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "language": "English",
+  "count": 20,
+  "tts_first_pcm_p50_ms": 364.465,
+  "tts_first_pcm_p95_ms": 608.994,
+  "rows": [
+    {
+      "sentence": "I can help you find a product.",
+      "first_pcm_ms": 360.360822,
+      "total_ms": 391.472744,
+      "pcm_bytes": 64320,
+      "audio_seconds": 2.01
+    },
+    {
+      "sentence": "Your fictional order is awaiting dispatch.",
+      "first_pcm_ms": 382.382194,
+      "total_ms": 416.28249,
+      "pcm_bytes": 95520,
+      "audio_seconds": 2.985
+    },
+    {
+      "sentence": "Which day would you prefer for an appointment?",
+      "first_pcm_ms": 652.691038,
+      "total_ms": 669.270758,
+      "pcm_bytes": 81280,
+      "audio_seconds": 2.54
+    },
+    {
+      "sentence": "Please confirm this fictional appointment before recording it.",
+      "first_pcm_ms": 491.39811,
+      "total_ms": 512.083424,
+      "pcm_bytes": 119040,
+      "audio_seconds": 3.72
+    },
+    {
+      "sentence": "The demonstration warranty is one year.",
+      "first_pcm_ms": 322.004132,
+      "total_ms": 347.457494,
+      "pcm_bytes": 81600,
+      "audio_seconds": 2.55
+    },
+    {
+      "sentence": "The demo headphones are available.",
+      "first_pcm_ms": 219.802694,
+      "total_ms": 233.110107,
+      "pcm_bytes": 76480,
+      "audio_seconds": 2.39
+    },
+    {
+      "sentence": "I can explain the fictional return policy.",
+      "first_pcm_ms": 217.939269,
+      "total_ms": 249.040038,
+      "pcm_bytes": 97120,
+      "audio_seconds": 3.035
+    },
+    {
+      "sentence": "Please provide a demo order identifier.",
+      "first_pcm_ms": 231.609258,
+      "total_ms": 257.408221,
+      "pcm_bytes": 97120,
+      "audio_seconds": 3.035
+    },
+    {
+      "sentence": "There are no real payments or bookings in this demo.",
+      "first_pcm_ms": 392.828937,
+      "total_ms": 427.291737,
+      "pcm_bytes": 99040,
+      "audio_seconds": 3.095
+    },
+    {
+      "sentence": "Would you like to hear the speaker specifications?",
+      "first_pcm_ms": 608.993791,
+      "total_ms": 635.850793,
+      "pcm_bytes": 100160,
+      "audio_seconds": 3.13
+    },
+    {
+      "sentence": "I have not contacted a real person.",
+      "first_pcm_ms": 287.516125,
+      "total_ms": 314.490373,
+      "pcm_bytes": 79200,
+      "audio_seconds": 2.475
+    },
+    {
+      "sentence": "You may stop the response at any time.",
+      "first_pcm_ms": 322.990376,
+      "total_ms": 345.413953,
+      "pcm_bytes": 90720,
+      "audio_seconds": 2.835
+    },
+    {
+      "sentence": "The appointment proposal is not a confirmed reservation.",
+      "first_pcm_ms": 412.012937,
+      "total_ms": 433.794975,
+      "pcm_bytes": 113440,
+      "audio_seconds": 3.545
+    },
+    {
+      "sentence": "How may I help you with your product inquiry?",
+      "first_pcm_ms": 386.287983,
+      "total_ms": 479.493957,
+      "pcm_bytes": 92160,
+      "audio_seconds": 2.88
+    },
+    {
+      "sentence": "This demo order has been delivered.",
+      "first_pcm_ms": 448.345368,
+      "total_ms": 481.339492,
+      "pcm_bytes": 73280,
+      "audio_seconds": 2.29
+    },
+    {
+      "sentence": "The charger is shown as available in our fictional catalog.",
+      "first_pcm_ms": 266.738763,
+      "total_ms": 314.727872,
+      "pcm_bytes": 113440,
+      "audio_seconds": 3.545
+    },
+    {
+      "sentence": "Try asking another question in the language selector.",
+      "first_pcm_ms": 364.464801,
+      "total_ms": 403.803326,
+      "pcm_bytes": 109600,
+      "audio_seconds": 3.425
+    },
+    {
+      "sentence": "I am sorry, that detail is not available in the demo.",
+      "first_pcm_ms": 478.637299,
+      "total_ms": 578.09971,
+      "pcm_bytes": 126240,
+      "audio_seconds": 3.945
+    },
+    {
+      "sentence": "You can switch to text if speech recognition is unavailable.",
+      "first_pcm_ms": 347.681806,
+      "total_ms": 365.918874,
+      "pcm_bytes": 122720,
+      "audio_seconds": 3.835
+    },
+    {
+      "sentence": "Thank you for trying this voice assistant.",
+      "first_pcm_ms": 379.33317,
+      "total_ms": 393.688527,
+      "pcm_bytes": 82560,
+      "audio_seconds": 2.58
+    }
+  ]
+}

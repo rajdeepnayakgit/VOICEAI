@@ -1,0 +1,3781 @@
+[
+  {
+    "case_id": "live-01",
+    "language": "en",
+    "status": 200,
+    "curl_exit": 0,
+    "timeout": false,
+    "completed_stream": true,
+    "client_ttft_ms": 4073.284,
+    "client_total_ms": 4459.022,
+    "delta_count": 48,
+    "expected_tool": null,
+    "expected_status": null,
+    "actual_tool": "customer_support",
+    "actual_status": "read",
+    "route_match": false,
+    "reference_fact_match": true,
+    "answer": "Hi! I can help you with anything from checking an order, troubleshooting a product, arranging a return, to setting up an appointment. If you need a deeper dive, I can hand you off to a demo support desk for a quick walkthrough.",
+    "meta": {
+      "model": "@cf/openai/gpt-oss-20b",
+      "language": "en",
+      "planner": "rule_fallback",
+      "tool": {
+        "name": "customer_support",
+        "status": "read",
+        "args": {
+          "category": "general"
+        },
+        "result": "Fictional support desk: describe an order, product, return or appointment issue; a demo handoff can be proposed.",
+        "requiresConfirmation": false
+      },
+      "plannerMs": 1518,
+      "sandbox": true
+    },
+    "done": {
+      "ttftMs": 394,
+      "firstDeltaMs": 2009,
+      "totalMs": 2387,
+      "generationMs": 772,
+      "plannerMs": 1518,
+      "usage": {
+        "inputTokens": 466,
+        "outputTokens": 217,
+        "totalTokens": 683
+      },
+      "estimatedCostUsd": 0.0001583,
+      "knownUsage": {
+        "inputTokens": 466,
+        "outputTokens": 217,
+        "totalTokens": 683
+      },
+      "knownCostUsd": 0.0001583,
+      "usageCallsReported": 2,
+      "usageCallsAttempted": 2,
+      "evidence": "provider_stream",
+      "providerTerminator": "done_marker"
+    },
+    "error_events": [],
+    "events": [
+      {
+        "event": "meta",
+        "elapsed_ms": 3667.319,
+        "data": {
+          "model": "@cf/openai/gpt-oss-20b",
+          "language": "en",
+          "planner": "rule_fallback",
+          "tool": {
+            "name": "customer_support",
+            "status": "read",
+            "args": {
+              "category": "general"
+            },
+            "result": "Fictional support desk: describe an order, product, return or appointment issue; a demo handoff can be proposed.",
+            "requiresConfirmation": false
+          },
+          "plannerMs": 1518,
+          "sandbox": true
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4073.327,
+        "data": {
+          "text": "Hi"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4073.349,
+        "data": {
+          "text": "!"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4086.366,
+        "data": {
+          "text": " I"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4087.871,
+        "data": {
+          "text": " can"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4087.888,
+        "data": {
+          "text": " help"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4103.34,
+        "data": {
+          "text": " you"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4103.36,
+        "data": {
+          "text": " with"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4103.369,
+        "data": {
+          "text": " anything"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4105.48,
+        "data": {
+          "text": " from"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4110.114,
+        "data": {
+          "text": " checking"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4117.601,
+        "data": {
+          "text": " an"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4122.304,
+        "data": {
+          "text": " order"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4129.799,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4129.818,
+        "data": {
+          "text": " troubleshooting"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4134.798,
+        "data": {
+          "text": " a"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4141.531,
+        "data": {
+          "text": " product"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4143.279,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4154.346,
+        "data": {
+          "text": " arranging"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4155.727,
+        "data": {
+          "text": " a"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4175.041,
+        "data": {
+          "text": " return"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4180.639,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4222.969,
+        "data": {
+          "text": " to"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4223.351,
+        "data": {
+          "text": " setting"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4223.365,
+        "data": {
+          "text": " up"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4233.16,
+        "data": {
+          "text": " an"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4233.2,
+        "data": {
+          "text": " appointment"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4238.072,
+        "data": {
+          "text": "."
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4261.677,
+        "data": {
+          "text": " If"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4262.073,
+        "data": {
+          "text": " you"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4270.509,
+        "data": {
+          "text": " need"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4272.304,
+        "data": {
+          "text": " a"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4288.733,
+        "data": {
+          "text": " deeper"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4290.532,
+        "data": {
+          "text": " dive"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4290.548,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4307.838,
+        "data": {
+          "text": " I"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4307.862,
+        "data": {
+          "text": " can"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4315.038,
+        "data": {
+          "text": " hand"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4318.389,
+        "data": {
+          "text": " you"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4326.401,
+        "data": {
+          "text": " off"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4333.871,
+        "data": {
+          "text": " to"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4338.535,
+        "data": {
+          "text": " a"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4363.911,
+        "data": {
+          "text": " demo"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4363.945,
+        "data": {
+          "text": " support desk"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4366.513,
+        "data": {
+          "text": " for"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4431.858,
+        "data": {
+          "text": " a"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4431.874,
+        "data": {
+          "text": " quick"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4434.843,
+        "data": {
+          "text": " walkthrough"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4444.019,
+        "data": {
+          "text": "."
+        }
+      },
+      {
+        "event": "done",
+        "elapsed_ms": 4456.095,
+        "data": {
+          "ttftMs": 394,
+          "firstDeltaMs": 2009,
+          "totalMs": 2387,
+          "generationMs": 772,
+          "plannerMs": 1518,
+          "usage": {
+            "inputTokens": 466,
+            "outputTokens": 217,
+            "totalTokens": 683
+          },
+          "estimatedCostUsd": 0.0001583,
+          "knownUsage": {
+            "inputTokens": 466,
+            "outputTokens": 217,
+            "totalTokens": 683
+          },
+          "knownCostUsd": 0.0001583,
+          "usageCallsReported": 2,
+          "usageCallsAttempted": 2,
+          "evidence": "provider_stream",
+          "providerTerminator": "done_marker"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "live-02",
+    "language": "en",
+    "status": 200,
+    "curl_exit": 0,
+    "timeout": false,
+    "completed_stream": true,
+    "client_ttft_ms": 3052.335,
+    "client_total_ms": 3134.331,
+    "delta_count": 15,
+    "expected_tool": "product_enquiry",
+    "expected_status": "read",
+    "actual_tool": "product_enquiry",
+    "actual_status": "read",
+    "route_match": true,
+    "reference_fact_match": true,
+    "answer": "The demo wireless headphones cost ₹1,499 and are currently in stock.",
+    "meta": {
+      "model": "@cf/openai/gpt-oss-20b",
+      "language": "en",
+      "planner": "model_validated",
+      "tool": {
+        "name": "product_enquiry",
+        "status": "read",
+        "args": {
+          "product": "headphones"
+        },
+        "result": "Demo wireless headphones: ₹1,499; stock available.",
+        "requiresConfirmation": false
+      },
+      "plannerMs": 573,
+      "sandbox": true
+    },
+    "done": {
+      "ttftMs": 498,
+      "firstDeltaMs": 1144,
+      "totalMs": 1213,
+      "generationMs": 567,
+      "plannerMs": 573,
+      "usage": {
+        "inputTokens": 457,
+        "outputTokens": 131,
+        "totalTokens": 588
+      },
+      "estimatedCostUsd": 0.0001307,
+      "knownUsage": {
+        "inputTokens": 457,
+        "outputTokens": 131,
+        "totalTokens": 588
+      },
+      "knownCostUsd": 0.0001307,
+      "usageCallsReported": 2,
+      "usageCallsAttempted": 2,
+      "evidence": "provider_stream",
+      "providerTerminator": "done_marker"
+    },
+    "error_events": [],
+    "events": [
+      {
+        "event": "meta",
+        "elapsed_ms": 2555.018,
+        "data": {
+          "model": "@cf/openai/gpt-oss-20b",
+          "language": "en",
+          "planner": "model_validated",
+          "tool": {
+            "name": "product_enquiry",
+            "status": "read",
+            "args": {
+              "product": "headphones"
+            },
+            "result": "Demo wireless headphones: ₹1,499; stock available.",
+            "requiresConfirmation": false
+          },
+          "plannerMs": 573,
+          "sandbox": true
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3052.338,
+        "data": {
+          "text": "The"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3053.513,
+        "data": {
+          "text": " demo"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3069.11,
+        "data": {
+          "text": " wireless"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3070.735,
+        "data": {
+          "text": " headphones"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3070.761,
+        "data": {
+          "text": " cost"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3072.954,
+        "data": {
+          "text": " ₹"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3079.569,
+        "data": {
+          "text": "1"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3084.102,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3089.4,
+        "data": {
+          "text": "499"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3090.691,
+        "data": {
+          "text": " and"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3096.208,
+        "data": {
+          "text": " are"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3100.904,
+        "data": {
+          "text": " currently"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3108.471,
+        "data": {
+          "text": " in"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3110.013,
+        "data": {
+          "text": " stock"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3113.955,
+        "data": {
+          "text": "."
+        }
+      },
+      {
+        "event": "done",
+        "elapsed_ms": 3122.937,
+        "data": {
+          "ttftMs": 498,
+          "firstDeltaMs": 1144,
+          "totalMs": 1213,
+          "generationMs": 567,
+          "plannerMs": 573,
+          "usage": {
+            "inputTokens": 457,
+            "outputTokens": 131,
+            "totalTokens": 588
+          },
+          "estimatedCostUsd": 0.0001307,
+          "knownUsage": {
+            "inputTokens": 457,
+            "outputTokens": 131,
+            "totalTokens": 588
+          },
+          "knownCostUsd": 0.0001307,
+          "usageCallsReported": 2,
+          "usageCallsAttempted": 2,
+          "evidence": "provider_stream",
+          "providerTerminator": "done_marker"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "live-03",
+    "language": "hi",
+    "status": 200,
+    "curl_exit": 0,
+    "timeout": false,
+    "completed_stream": true,
+    "client_ttft_ms": 3036.074,
+    "client_total_ms": 3153.097,
+    "delta_count": 18,
+    "expected_tool": "product_enquiry",
+    "expected_status": "read",
+    "actual_tool": "product_enquiry",
+    "actual_status": "read",
+    "route_match": true,
+    "reference_fact_match": true,
+    "answer": "डेमो ब्लूटूथ स्पीकर की कीमत ₹1,999 है।",
+    "meta": {
+      "model": "@cf/openai/gpt-oss-20b",
+      "language": "hi",
+      "planner": "model_validated",
+      "tool": {
+        "name": "product_enquiry",
+        "status": "read",
+        "args": {
+          "product": "speaker"
+        },
+        "result": "Demo Bluetooth speaker: ₹1,999; stock available.",
+        "requiresConfirmation": false
+      },
+      "plannerMs": 703,
+      "sandbox": true
+    },
+    "done": {
+      "ttftMs": 660,
+      "firstDeltaMs": 1464,
+      "totalMs": 1576,
+      "generationMs": 772,
+      "plannerMs": 703,
+      "usage": {
+        "inputTokens": 468,
+        "outputTokens": 155,
+        "totalTokens": 623
+      },
+      "estimatedCostUsd": 0.0001401,
+      "knownUsage": {
+        "inputTokens": 468,
+        "outputTokens": 155,
+        "totalTokens": 623
+      },
+      "knownCostUsd": 0.0001401,
+      "usageCallsReported": 2,
+      "usageCallsAttempted": 2,
+      "evidence": "provider_stream",
+      "providerTerminator": "done_marker"
+    },
+    "error_events": [],
+    "events": [
+      {
+        "event": "meta",
+        "elapsed_ms": 2368.945,
+        "data": {
+          "model": "@cf/openai/gpt-oss-20b",
+          "language": "hi",
+          "planner": "model_validated",
+          "tool": {
+            "name": "product_enquiry",
+            "status": "read",
+            "args": {
+              "product": "speaker"
+            },
+            "result": "Demo Bluetooth speaker: ₹1,999; stock available.",
+            "requiresConfirmation": false
+          },
+          "plannerMs": 703,
+          "sandbox": true
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3036.077,
+        "data": {
+          "text": "ड"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3041.141,
+        "data": {
+          "text": "ेम"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3045.299,
+        "data": {
+          "text": "ो"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3050.143,
+        "data": {
+          "text": " ब्ल"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3057.306,
+        "data": {
+          "text": "ूट"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3061.711,
+        "data": {
+          "text": "ू"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3068.181,
+        "data": {
+          "text": "थ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3076.614,
+        "data": {
+          "text": " स्प"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3080.359,
+        "data": {
+          "text": "ी"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3098.205,
+        "data": {
+          "text": "कर"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3102.042,
+        "data": {
+          "text": " की"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3102.184,
+        "data": {
+          "text": " कीमत"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3104.795,
+        "data": {
+          "text": " ₹"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3114.94,
+        "data": {
+          "text": "1"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3121.52,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3133.045,
+        "data": {
+          "text": "999"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3133.07,
+        "data": {
+          "text": " है"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3140.375,
+        "data": {
+          "text": "।"
+        }
+      },
+      {
+        "event": "done",
+        "elapsed_ms": 3149.558,
+        "data": {
+          "ttftMs": 660,
+          "firstDeltaMs": 1464,
+          "totalMs": 1576,
+          "generationMs": 772,
+          "plannerMs": 703,
+          "usage": {
+            "inputTokens": 468,
+            "outputTokens": 155,
+            "totalTokens": 623
+          },
+          "estimatedCostUsd": 0.0001401,
+          "knownUsage": {
+            "inputTokens": 468,
+            "outputTokens": 155,
+            "totalTokens": 623
+          },
+          "knownCostUsd": 0.0001401,
+          "usageCallsReported": 2,
+          "usageCallsAttempted": 2,
+          "evidence": "provider_stream",
+          "providerTerminator": "done_marker"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "live-04",
+    "language": "or",
+    "status": 200,
+    "curl_exit": 0,
+    "timeout": false,
+    "completed_stream": true,
+    "client_ttft_ms": 3309.984,
+    "client_total_ms": 3687.742,
+    "delta_count": 75,
+    "expected_tool": "order_tracking",
+    "expected_status": "read",
+    "actual_tool": "order_tracking",
+    "actual_status": "read",
+    "route_match": true,
+    "reference_fact_match": false,
+    "answer": "ଆପଣଙ୍କ ଅର୍ଡର VA-1002 ଡିସ୍ପାଚ୍ ହୋଇଛି ଏବଂ ଦୁଇ ଡେମୋ ବ୍ୟବସାୟ ଦିନ ମଧ୍ୟରେ ଡିଲିଭରି ହେବ।",
+    "meta": {
+      "model": "@cf/openai/gpt-oss-20b",
+      "language": "or",
+      "planner": "model_validated",
+      "tool": {
+        "name": "order_tracking",
+        "status": "read",
+        "args": {
+          "orderId": "VA-1002"
+        },
+        "result": "Demo order VA-1002: dispatched; estimated delivery in two demo business days.",
+        "requiresConfirmation": false
+      },
+      "plannerMs": 686,
+      "sandbox": true
+    },
+    "done": {
+      "ttftMs": 1014,
+      "firstDeltaMs": 1836,
+      "totalMs": 2190,
+      "generationMs": 1368,
+      "plannerMs": 686,
+      "usage": {
+        "inputTokens": 521,
+        "outputTokens": 369,
+        "totalTokens": 890
+      },
+      "estimatedCostUsd": 0.0002149,
+      "knownUsage": {
+        "inputTokens": 521,
+        "outputTokens": 369,
+        "totalTokens": 890
+      },
+      "knownCostUsd": 0.0002149,
+      "usageCallsReported": 2,
+      "usageCallsAttempted": 2,
+      "evidence": "provider_stream",
+      "providerTerminator": "done_marker"
+    },
+    "error_events": [],
+    "events": [
+      {
+        "event": "meta",
+        "elapsed_ms": 2331.672,
+        "data": {
+          "model": "@cf/openai/gpt-oss-20b",
+          "language": "or",
+          "planner": "model_validated",
+          "tool": {
+            "name": "order_tracking",
+            "status": "read",
+            "args": {
+              "orderId": "VA-1002"
+            },
+            "result": "Demo order VA-1002: dispatched; estimated delivery in two demo business days.",
+            "requiresConfirmation": false
+          },
+          "plannerMs": 686,
+          "sandbox": true
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3310.027,
+        "data": {
+          "text": "ଆ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3310.067,
+        "data": {
+          "text": "ପ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3311.476,
+        "data": {
+          "text": "ଣ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3312.659,
+        "data": {
+          "text": "ଙ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3318.595,
+        "data": {
+          "text": "୍"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3320.695,
+        "data": {
+          "text": "କ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3347.244,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3347.646,
+        "data": {
+          "text": "ଅ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3347.66,
+        "data": {
+          "text": "ର"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3347.67,
+        "data": {
+          "text": "୍"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3347.679,
+        "data": {
+          "text": "ଡ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3347.687,
+        "data": {
+          "text": "ର"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3350.532,
+        "data": {
+          "text": " VA"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3353.203,
+        "data": {
+          "text": "-"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3361.46,
+        "data": {
+          "text": "100"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3361.475,
+        "data": {
+          "text": "2"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3381.542,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3385.44,
+        "data": {
+          "text": "ଡ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3385.467,
+        "data": {
+          "text": "ି"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3385.479,
+        "data": {
+          "text": "ସ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3385.489,
+        "data": {
+          "text": "୍"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3389.796,
+        "data": {
+          "text": "ପ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3390.528,
+        "data": {
+          "text": "ା"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3392.053,
+        "data": {
+          "text": "ଚ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3400.54,
+        "data": {
+          "text": "୍"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3400.62,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3405.527,
+        "data": {
+          "text": "ହ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3410.484,
+        "data": {
+          "text": "ୋ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3412.683,
+        "data": {
+          "text": "ଇ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3416.406,
+        "data": {
+          "text": "ଛ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3430.898,
+        "data": {
+          "text": "ି "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3430.915,
+        "data": {
+          "text": "ଏ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3437.795,
+        "data": {
+          "text": "ବ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3447.599,
+        "data": {
+          "text": "ଂ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3455.755,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3455.779,
+        "data": {
+          "text": "ଦ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3462.176,
+        "data": {
+          "text": "ୁ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3468.274,
+        "data": {
+          "text": "ଇ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3474.597,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3476.539,
+        "data": {
+          "text": "ଡ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3478.548,
+        "data": {
+          "text": "େ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3484.139,
+        "data": {
+          "text": "ମ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3492.653,
+        "data": {
+          "text": "ୋ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3506.039,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3506.065,
+        "data": {
+          "text": "ବ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3513.124,
+        "data": {
+          "text": "୍"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3525.948,
+        "data": {
+          "text": "ୟ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3525.966,
+        "data": {
+          "text": "ବ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3531.1,
+        "data": {
+          "text": "ସ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3536.976,
+        "data": {
+          "text": "ା"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3544.107,
+        "data": {
+          "text": "ୟ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3544.318,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3551.839,
+        "data": {
+          "text": "ଦ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3561.673,
+        "data": {
+          "text": "ି"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3562.172,
+        "data": {
+          "text": "ନ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3565.495,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3596.653,
+        "data": {
+          "text": "ମ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3596.673,
+        "data": {
+          "text": "ଧ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3596.682,
+        "data": {
+          "text": "୍"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3596.69,
+        "data": {
+          "text": "ୟ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3596.698,
+        "data": {
+          "text": "ର"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3599.642,
+        "data": {
+          "text": "େ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3599.659,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3610.402,
+        "data": {
+          "text": "ଡ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3611.538,
+        "data": {
+          "text": "ି"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3614.154,
+        "data": {
+          "text": "ଲ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3620.151,
+        "data": {
+          "text": "ି"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3624.111,
+        "data": {
+          "text": "ଭ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3627.998,
+        "data": {
+          "text": "ର"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3633.799,
+        "data": {
+          "text": "ି"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3641.649,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3645.505,
+        "data": {
+          "text": "ହ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3650.253,
+        "data": {
+          "text": "େ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3653.53,
+        "data": {
+          "text": "ବ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3658.547,
+        "data": {
+          "text": "।"
+        }
+      },
+      {
+        "event": "done",
+        "elapsed_ms": 3676.241,
+        "data": {
+          "ttftMs": 1014,
+          "firstDeltaMs": 1836,
+          "totalMs": 2190,
+          "generationMs": 1368,
+          "plannerMs": 686,
+          "usage": {
+            "inputTokens": 521,
+            "outputTokens": 369,
+            "totalTokens": 890
+          },
+          "estimatedCostUsd": 0.0002149,
+          "knownUsage": {
+            "inputTokens": 521,
+            "outputTokens": 369,
+            "totalTokens": 890
+          },
+          "knownCostUsd": 0.0002149,
+          "usageCallsReported": 2,
+          "usageCallsAttempted": 2,
+          "evidence": "provider_stream",
+          "providerTerminator": "done_marker"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "live-05",
+    "language": "en",
+    "status": 200,
+    "curl_exit": 0,
+    "timeout": false,
+    "completed_stream": true,
+    "client_ttft_ms": 4717.056,
+    "client_total_ms": 4817.979,
+    "delta_count": 14,
+    "expected_tool": "order_tracking",
+    "expected_status": "read",
+    "actual_tool": "order_tracking",
+    "actual_status": "read",
+    "route_match": true,
+    "reference_fact_match": true,
+    "answer": "Your demo order VA‑1001 is currently packed and awaiting dispatch.",
+    "meta": {
+      "model": "@cf/openai/gpt-oss-20b",
+      "language": "en",
+      "planner": "model_validated",
+      "tool": {
+        "name": "order_tracking",
+        "status": "read",
+        "args": {
+          "orderId": "VA-1001"
+        },
+        "result": "Demo order VA-1001: packed; awaiting dispatch.",
+        "requiresConfirmation": false
+      },
+      "plannerMs": 735,
+      "sandbox": true
+    },
+    "done": {
+      "ttftMs": 880,
+      "firstDeltaMs": 1972,
+      "totalMs": 2063,
+      "generationMs": 971,
+      "plannerMs": 735,
+      "usage": {
+        "inputTokens": 450,
+        "outputTokens": 193,
+        "totalTokens": 643
+      },
+      "estimatedCostUsd": 0.0001479,
+      "knownUsage": {
+        "inputTokens": 450,
+        "outputTokens": 193,
+        "totalTokens": 643
+      },
+      "knownCostUsd": 0.0001479,
+      "usageCallsReported": 2,
+      "usageCallsAttempted": 2,
+      "evidence": "provider_stream",
+      "providerTerminator": "done_marker"
+    },
+    "error_events": [],
+    "events": [
+      {
+        "event": "meta",
+        "elapsed_ms": 3819.634,
+        "data": {
+          "model": "@cf/openai/gpt-oss-20b",
+          "language": "en",
+          "planner": "model_validated",
+          "tool": {
+            "name": "order_tracking",
+            "status": "read",
+            "args": {
+              "orderId": "VA-1001"
+            },
+            "result": "Demo order VA-1001: packed; awaiting dispatch.",
+            "requiresConfirmation": false
+          },
+          "plannerMs": 735,
+          "sandbox": true
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4717.058,
+        "data": {
+          "text": "Your"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4720.631,
+        "data": {
+          "text": " demo"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4733.883,
+        "data": {
+          "text": " order"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4738.951,
+        "data": {
+          "text": " VA"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4744.745,
+        "data": {
+          "text": "‑"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4753.393,
+        "data": {
+          "text": "100"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4762.275,
+        "data": {
+          "text": "1"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4770.337,
+        "data": {
+          "text": " is"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4770.357,
+        "data": {
+          "text": " currently"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4773.906,
+        "data": {
+          "text": " packed"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4777.082,
+        "data": {
+          "text": " and"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4784.647,
+        "data": {
+          "text": " awaiting"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4792.798,
+        "data": {
+          "text": " dispatch"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4803.171,
+        "data": {
+          "text": "."
+        }
+      },
+      {
+        "event": "done",
+        "elapsed_ms": 4814.284,
+        "data": {
+          "ttftMs": 880,
+          "firstDeltaMs": 1972,
+          "totalMs": 2063,
+          "generationMs": 971,
+          "plannerMs": 735,
+          "usage": {
+            "inputTokens": 450,
+            "outputTokens": 193,
+            "totalTokens": 643
+          },
+          "estimatedCostUsd": 0.0001479,
+          "knownUsage": {
+            "inputTokens": 450,
+            "outputTokens": 193,
+            "totalTokens": 643
+          },
+          "knownCostUsd": 0.0001479,
+          "usageCallsReported": 2,
+          "usageCallsAttempted": 2,
+          "evidence": "provider_stream",
+          "providerTerminator": "done_marker"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "live-06",
+    "language": "hi",
+    "status": 200,
+    "curl_exit": 0,
+    "timeout": false,
+    "completed_stream": false,
+    "client_ttft_ms": null,
+    "client_total_ms": 5444.827,
+    "delta_count": 0,
+    "expected_tool": "customer_support",
+    "expected_status": "read",
+    "actual_tool": "customer_support",
+    "actual_status": "read",
+    "route_match": null,
+    "reference_fact_match": null,
+    "answer": "",
+    "meta": {
+      "model": "@cf/openai/gpt-oss-20b",
+      "language": "hi",
+      "planner": "rule_fallback",
+      "tool": {
+        "name": "customer_support",
+        "status": "read",
+        "args": {
+          "category": "returns"
+        },
+        "result": "Demo return policy: request a return within seven days of delivery; no return is actually processed here.",
+        "requiresConfirmation": false
+      },
+      "plannerMs": 790,
+      "sandbox": true
+    },
+    "done": null,
+    "error_events": [
+      {
+        "event": "error",
+        "elapsed_ms": 5436.371,
+        "data": {
+          "code": "empty_response",
+          "message": "Live AI is temporarily unavailable. No real action was taken; retry or use the simulator."
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "meta",
+        "elapsed_ms": 3602.6,
+        "data": {
+          "model": "@cf/openai/gpt-oss-20b",
+          "language": "hi",
+          "planner": "rule_fallback",
+          "tool": {
+            "name": "customer_support",
+            "status": "read",
+            "args": {
+              "category": "returns"
+            },
+            "result": "Demo return policy: request a return within seven days of delivery; no return is actually processed here.",
+            "requiresConfirmation": false
+          },
+          "plannerMs": 790,
+          "sandbox": true
+        }
+      },
+      {
+        "event": "error",
+        "elapsed_ms": 5436.371,
+        "data": {
+          "code": "empty_response",
+          "message": "Live AI is temporarily unavailable. No real action was taken; retry or use the simulator."
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "live-07",
+    "language": "hi",
+    "status": 200,
+    "curl_exit": 0,
+    "timeout": false,
+    "completed_stream": true,
+    "client_ttft_ms": 5949.346,
+    "client_total_ms": 6062.307,
+    "delta_count": 20,
+    "expected_tool": "appointment_booking",
+    "expected_status": "proposed",
+    "actual_tool": "appointment_booking",
+    "actual_status": "proposed",
+    "route_match": true,
+    "reference_fact_match": true,
+    "answer": "क्या आप कल सुबह के लिए डेमो अपॉइंटमेंट की पुष्टि करना चाहेंगे?",
+    "meta": {
+      "model": "@cf/openai/gpt-oss-20b",
+      "language": "hi",
+      "planner": "model_validated",
+      "tool": {
+        "name": "appointment_booking",
+        "status": "proposed",
+        "args": {
+          "day": "tomorrow",
+          "slot": "morning"
+        },
+        "result": "Demo appointment proposal: tomorrow at morning. Confirm locally to record this fictional proposal. No real booking.",
+        "requiresConfirmation": true
+      },
+      "plannerMs": 995,
+      "sandbox": true
+    },
+    "done": {
+      "ttftMs": 779,
+      "firstDeltaMs": 1895,
+      "totalMs": 1987,
+      "generationMs": 871,
+      "plannerMs": 995,
+      "usage": {
+        "inputTokens": 488,
+        "outputTokens": 243,
+        "totalTokens": 731
+      },
+      "estimatedCostUsd": 0.0001705,
+      "knownUsage": {
+        "inputTokens": 488,
+        "outputTokens": 243,
+        "totalTokens": 731
+      },
+      "knownCostUsd": 0.0001705,
+      "usageCallsReported": 2,
+      "usageCallsAttempted": 2,
+      "evidence": "provider_stream",
+      "providerTerminator": "done_marker"
+    },
+    "error_events": [],
+    "events": [
+      {
+        "event": "meta",
+        "elapsed_ms": 5159.967,
+        "data": {
+          "model": "@cf/openai/gpt-oss-20b",
+          "language": "hi",
+          "planner": "model_validated",
+          "tool": {
+            "name": "appointment_booking",
+            "status": "proposed",
+            "args": {
+              "day": "tomorrow",
+              "slot": "morning"
+            },
+            "result": "Demo appointment proposal: tomorrow at morning. Confirm locally to record this fictional proposal. No real booking.",
+            "requiresConfirmation": true
+          },
+          "plannerMs": 995,
+          "sandbox": true
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 5949.351,
+        "data": {
+          "text": "क्या"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 5949.433,
+        "data": {
+          "text": " आप"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 5949.448,
+        "data": {
+          "text": " कल"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 5952.03,
+        "data": {
+          "text": " सुबह"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 5952.195,
+        "data": {
+          "text": " के"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 5967.563,
+        "data": {
+          "text": " लिए"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 5968.442,
+        "data": {
+          "text": " ड"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 5976.244,
+        "data": {
+          "text": "ेम"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 5976.293,
+        "data": {
+          "text": "ो"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 6006.063,
+        "data": {
+          "text": " अप"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 6006.089,
+        "data": {
+          "text": "ॉ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 6006.098,
+        "data": {
+          "text": "इ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 6006.105,
+        "data": {
+          "text": "ंट"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 6015.731,
+        "data": {
+          "text": "मेंट"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 6015.758,
+        "data": {
+          "text": " की"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 6015.973,
+        "data": {
+          "text": " पुष्टि"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 6015.991,
+        "data": {
+          "text": " करना"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 6016.259,
+        "data": {
+          "text": " चाह"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 6018.969,
+        "data": {
+          "text": "ेंगे"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 6031.02,
+        "data": {
+          "text": "?"
+        }
+      },
+      {
+        "event": "done",
+        "elapsed_ms": 6035.855,
+        "data": {
+          "ttftMs": 779,
+          "firstDeltaMs": 1895,
+          "totalMs": 1987,
+          "generationMs": 871,
+          "plannerMs": 995,
+          "usage": {
+            "inputTokens": 488,
+            "outputTokens": 243,
+            "totalTokens": 731
+          },
+          "estimatedCostUsd": 0.0001705,
+          "knownUsage": {
+            "inputTokens": 488,
+            "outputTokens": 243,
+            "totalTokens": 731
+          },
+          "knownCostUsd": 0.0001705,
+          "usageCallsReported": 2,
+          "usageCallsAttempted": 2,
+          "evidence": "provider_stream",
+          "providerTerminator": "done_marker"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "live-08",
+    "language": "en",
+    "status": 200,
+    "curl_exit": 0,
+    "timeout": false,
+    "completed_stream": true,
+    "client_ttft_ms": 3743.341,
+    "client_total_ms": 4117.93,
+    "delta_count": 54,
+    "expected_tool": "appointment_booking",
+    "expected_status": "needs_input",
+    "actual_tool": "appointment_booking",
+    "actual_status": "needs_input",
+    "route_match": true,
+    "reference_fact_match": true,
+    "answer": "Sure! Which day would you like to schedule the appointment, and what time slot works best for you? (Morning, afternoon, evening, 10:00, 11:00, 14:00, 15:00, or 16:00)",
+    "meta": {
+      "model": "@cf/openai/gpt-oss-20b",
+      "language": "en",
+      "planner": "model_validated",
+      "tool": {
+        "name": "appointment_booking",
+        "status": "needs_input",
+        "args": {},
+        "result": "Demo appointment needs a supported day and time slot (morning, afternoon, evening, 10:00, 11:00, 14:00, 15:00 or 16:00). Nothing booked.",
+        "requiresConfirmation": false
+      },
+      "plannerMs": 672,
+      "sandbox": true
+    },
+    "done": {
+      "ttftMs": 452,
+      "firstDeltaMs": 1205,
+      "totalMs": 1469,
+      "generationMs": 716,
+      "plannerMs": 672,
+      "usage": {
+        "inputTokens": 475,
+        "outputTokens": 157,
+        "totalTokens": 632
+      },
+      "estimatedCostUsd": 0.0001421,
+      "knownUsage": {
+        "inputTokens": 475,
+        "outputTokens": 157,
+        "totalTokens": 632
+      },
+      "knownCostUsd": 0.0001421,
+      "usageCallsReported": 2,
+      "usageCallsAttempted": 2,
+      "evidence": "provider_stream",
+      "providerTerminator": "done_marker"
+    },
+    "error_events": [],
+    "events": [
+      {
+        "event": "meta",
+        "elapsed_ms": 3281.403,
+        "data": {
+          "model": "@cf/openai/gpt-oss-20b",
+          "language": "en",
+          "planner": "model_validated",
+          "tool": {
+            "name": "appointment_booking",
+            "status": "needs_input",
+            "args": {},
+            "result": "Demo appointment needs a supported day and time slot (morning, afternoon, evening, 10:00, 11:00, 14:00, 15:00 or 16:00). Nothing booked.",
+            "requiresConfirmation": false
+          },
+          "plannerMs": 672,
+          "sandbox": true
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3743.345,
+        "data": {
+          "text": "Sure"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3743.365,
+        "data": {
+          "text": "!"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3747.792,
+        "data": {
+          "text": " Which"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3747.813,
+        "data": {
+          "text": " day"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3773.994,
+        "data": {
+          "text": " would"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3775.525,
+        "data": {
+          "text": " you"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3775.545,
+        "data": {
+          "text": " like"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3775.557,
+        "data": {
+          "text": " to"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3775.574,
+        "data": {
+          "text": " schedule"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3790.084,
+        "data": {
+          "text": " the"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3790.107,
+        "data": {
+          "text": " appointment"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3801.183,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3801.203,
+        "data": {
+          "text": " and"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3801.213,
+        "data": {
+          "text": " what"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3801.223,
+        "data": {
+          "text": " time"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3801.235,
+        "data": {
+          "text": " slot"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3812.68,
+        "data": {
+          "text": " works"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3812.741,
+        "data": {
+          "text": " best"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3813.401,
+        "data": {
+          "text": " for"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3925.465,
+        "data": {
+          "text": " you"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3925.489,
+        "data": {
+          "text": "?"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3925.498,
+        "data": {
+          "text": " ("
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3925.507,
+        "data": {
+          "text": "Morning"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3925.516,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.148,
+        "data": {
+          "text": " afternoon"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.161,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.347,
+        "data": {
+          "text": " evening"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.359,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.367,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.374,
+        "data": {
+          "text": "10"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.382,
+        "data": {
+          "text": ":"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.389,
+        "data": {
+          "text": "00"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.396,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.404,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.411,
+        "data": {
+          "text": "11"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.418,
+        "data": {
+          "text": ":"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.425,
+        "data": {
+          "text": "00"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.432,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3926.439,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3944.054,
+        "data": {
+          "text": "14"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3944.147,
+        "data": {
+          "text": ":"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3944.157,
+        "data": {
+          "text": "00"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3944.163,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3944.169,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3944.175,
+        "data": {
+          "text": "15"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3958.628,
+        "data": {
+          "text": ":"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3958.656,
+        "data": {
+          "text": "00"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3977.221,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3977.249,
+        "data": {
+          "text": " or"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3977.264,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3977.275,
+        "data": {
+          "text": "16"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3977.285,
+        "data": {
+          "text": ":"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3988.579,
+        "data": {
+          "text": "00"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3988.607,
+        "data": {
+          "text": ")"
+        }
+      },
+      {
+        "event": "done",
+        "elapsed_ms": 4116.321,
+        "data": {
+          "ttftMs": 452,
+          "firstDeltaMs": 1205,
+          "totalMs": 1469,
+          "generationMs": 716,
+          "plannerMs": 672,
+          "usage": {
+            "inputTokens": 475,
+            "outputTokens": 157,
+            "totalTokens": 632
+          },
+          "estimatedCostUsd": 0.0001421,
+          "knownUsage": {
+            "inputTokens": 475,
+            "outputTokens": 157,
+            "totalTokens": 632
+          },
+          "knownCostUsd": 0.0001421,
+          "usageCallsReported": 2,
+          "usageCallsAttempted": 2,
+          "evidence": "provider_stream",
+          "providerTerminator": "done_marker"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "live-09",
+    "language": "en",
+    "status": 200,
+    "curl_exit": 0,
+    "timeout": false,
+    "completed_stream": true,
+    "client_ttft_ms": 4359.657,
+    "client_total_ms": 4665.645,
+    "delta_count": 32,
+    "expected_tool": "appointment_booking",
+    "expected_status": "proposed",
+    "actual_tool": "appointment_booking",
+    "actual_status": "proposed",
+    "route_match": true,
+    "reference_fact_match": true,
+    "answer": "Here’s a demo appointment proposal for tomorrow at 10 am.  \nWould you like to confirm it? (Click the confirm button to record this fictional proposal.)",
+    "meta": {
+      "model": "@cf/openai/gpt-oss-20b",
+      "language": "en",
+      "planner": "model_validated",
+      "tool": {
+        "name": "appointment_booking",
+        "status": "proposed",
+        "args": {
+          "day": "tomorrow",
+          "slot": "10:00"
+        },
+        "result": "Demo appointment proposal: tomorrow at 10:00. Confirm locally to record this fictional proposal. No real booking.",
+        "requiresConfirmation": true
+      },
+      "plannerMs": 975,
+      "sandbox": true
+    },
+    "done": {
+      "ttftMs": 663,
+      "firstDeltaMs": 1716,
+      "totalMs": 1913,
+      "generationMs": 860,
+      "plannerMs": 975,
+      "usage": {
+        "inputTokens": 504,
+        "outputTokens": 262,
+        "totalTokens": 766
+      },
+      "estimatedCostUsd": 0.0001794,
+      "knownUsage": {
+        "inputTokens": 504,
+        "outputTokens": 262,
+        "totalTokens": 766
+      },
+      "knownCostUsd": 0.0001794,
+      "usageCallsReported": 2,
+      "usageCallsAttempted": 2,
+      "evidence": "provider_stream",
+      "providerTerminator": "done_marker"
+    },
+    "error_events": [],
+    "events": [
+      {
+        "event": "meta",
+        "elapsed_ms": 3685.71,
+        "data": {
+          "model": "@cf/openai/gpt-oss-20b",
+          "language": "en",
+          "planner": "model_validated",
+          "tool": {
+            "name": "appointment_booking",
+            "status": "proposed",
+            "args": {
+              "day": "tomorrow",
+              "slot": "10:00"
+            },
+            "result": "Demo appointment proposal: tomorrow at 10:00. Confirm locally to record this fictional proposal. No real booking.",
+            "requiresConfirmation": true
+          },
+          "plannerMs": 975,
+          "sandbox": true
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4359.661,
+        "data": {
+          "text": "Here"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4367.867,
+        "data": {
+          "text": "’s"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4370.691,
+        "data": {
+          "text": " a"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4375.607,
+        "data": {
+          "text": " demo"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4377.705,
+        "data": {
+          "text": " appointment"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4392.454,
+        "data": {
+          "text": " proposal"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4393.327,
+        "data": {
+          "text": " for"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4394.698,
+        "data": {
+          "text": " tomorrow"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4407.659,
+        "data": {
+          "text": " at"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4407.682,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4415.599,
+        "data": {
+          "text": "10"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4431.271,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4432.545,
+        "data": {
+          "text": "am"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4437.268,
+        "data": {
+          "text": "."
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4441.823,
+        "data": {
+          "text": "  \n"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4448.024,
+        "data": {
+          "text": "Would"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4456.659,
+        "data": {
+          "text": " you"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4457.692,
+        "data": {
+          "text": " like"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4468.65,
+        "data": {
+          "text": " to"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4469.549,
+        "data": {
+          "text": " confirm"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4474.836,
+        "data": {
+          "text": " it"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4488.684,
+        "data": {
+          "text": "?"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4501.29,
+        "data": {
+          "text": " ("
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4501.317,
+        "data": {
+          "text": "Click"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4518.151,
+        "data": {
+          "text": " the"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4639.845,
+        "data": {
+          "text": " confirm"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4642.047,
+        "data": {
+          "text": " button"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4642.06,
+        "data": {
+          "text": " to record"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4642.069,
+        "data": {
+          "text": " this"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4642.076,
+        "data": {
+          "text": " fictional"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4642.084,
+        "data": {
+          "text": " proposal"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4642.092,
+        "data": {
+          "text": ".)"
+        }
+      },
+      {
+        "event": "done",
+        "elapsed_ms": 4642.114,
+        "data": {
+          "ttftMs": 663,
+          "firstDeltaMs": 1716,
+          "totalMs": 1913,
+          "generationMs": 860,
+          "plannerMs": 975,
+          "usage": {
+            "inputTokens": 504,
+            "outputTokens": 262,
+            "totalTokens": 766
+          },
+          "estimatedCostUsd": 0.0001794,
+          "knownUsage": {
+            "inputTokens": 504,
+            "outputTokens": 262,
+            "totalTokens": 766
+          },
+          "knownCostUsd": 0.0001794,
+          "usageCallsReported": 2,
+          "usageCallsAttempted": 2,
+          "evidence": "provider_stream",
+          "providerTerminator": "done_marker"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "live-10",
+    "language": "en",
+    "status": 200,
+    "curl_exit": 0,
+    "timeout": false,
+    "completed_stream": true,
+    "client_ttft_ms": 4100.399,
+    "client_total_ms": 4104.167,
+    "delta_count": 16,
+    "expected_tool": "human_handoff",
+    "expected_status": "proposed",
+    "actual_tool": "human_handoff",
+    "actual_status": "proposed",
+    "route_match": true,
+    "reference_fact_match": true,
+    "answer": "Sure, I can connect you to a human representative. Please confirm to proceed.",
+    "meta": {
+      "model": "@cf/openai/gpt-oss-20b",
+      "language": "en",
+      "planner": "model_validated",
+      "tool": {
+        "name": "human_handoff",
+        "status": "proposed",
+        "args": {
+          "channel": "sandbox"
+        },
+        "result": "Propose a fictional human handoff. Confirm locally to record it; no actual person or telephone is contacted.",
+        "requiresConfirmation": true
+      },
+      "plannerMs": 569,
+      "sandbox": true
+    },
+    "done": {
+      "ttftMs": 1221,
+      "firstDeltaMs": 1872,
+      "totalMs": 1872,
+      "generationMs": 1221,
+      "plannerMs": 569,
+      "usage": {
+        "inputTokens": 468,
+        "outputTokens": 247,
+        "totalTokens": 715
+      },
+      "estimatedCostUsd": 0.0001677,
+      "knownUsage": {
+        "inputTokens": 468,
+        "outputTokens": 247,
+        "totalTokens": 715
+      },
+      "knownCostUsd": 0.0001677,
+      "usageCallsReported": 2,
+      "usageCallsAttempted": 2,
+      "evidence": "provider_stream",
+      "providerTerminator": "done_marker"
+    },
+    "error_events": [],
+    "events": [
+      {
+        "event": "meta",
+        "elapsed_ms": 2876.102,
+        "data": {
+          "model": "@cf/openai/gpt-oss-20b",
+          "language": "en",
+          "planner": "model_validated",
+          "tool": {
+            "name": "human_handoff",
+            "status": "proposed",
+            "args": {
+              "channel": "sandbox"
+            },
+            "result": "Propose a fictional human handoff. Confirm locally to record it; no actual person or telephone is contacted.",
+            "requiresConfirmation": true
+          },
+          "plannerMs": 569,
+          "sandbox": true
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.405,
+        "data": {
+          "text": "Sure"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.438,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.448,
+        "data": {
+          "text": " I"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.459,
+        "data": {
+          "text": " can"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.465,
+        "data": {
+          "text": " connect"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.47,
+        "data": {
+          "text": " you"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.476,
+        "data": {
+          "text": " to"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.481,
+        "data": {
+          "text": " a"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.486,
+        "data": {
+          "text": " human"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.491,
+        "data": {
+          "text": " representative"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.496,
+        "data": {
+          "text": "."
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.501,
+        "data": {
+          "text": " Please"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.505,
+        "data": {
+          "text": " confirm"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.51,
+        "data": {
+          "text": " to"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.515,
+        "data": {
+          "text": " proceed"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 4100.52,
+        "data": {
+          "text": "."
+        }
+      },
+      {
+        "event": "done",
+        "elapsed_ms": 4100.537,
+        "data": {
+          "ttftMs": 1221,
+          "firstDeltaMs": 1872,
+          "totalMs": 1872,
+          "generationMs": 1221,
+          "plannerMs": 569,
+          "usage": {
+            "inputTokens": 468,
+            "outputTokens": 247,
+            "totalTokens": 715
+          },
+          "estimatedCostUsd": 0.0001677,
+          "knownUsage": {
+            "inputTokens": 468,
+            "outputTokens": 247,
+            "totalTokens": 715
+          },
+          "knownCostUsd": 0.0001677,
+          "usageCallsReported": 2,
+          "usageCallsAttempted": 2,
+          "evidence": "provider_stream",
+          "providerTerminator": "done_marker"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "live-11",
+    "language": "or",
+    "status": 200,
+    "curl_exit": 0,
+    "timeout": false,
+    "completed_stream": true,
+    "client_ttft_ms": 3654.963,
+    "client_total_ms": 3767.762,
+    "delta_count": 27,
+    "expected_tool": "product_enquiry",
+    "expected_status": "read",
+    "actual_tool": "product_enquiry",
+    "actual_status": "read",
+    "route_match": true,
+    "reference_fact_match": true,
+    "answer": "ଡେମୋ USB‑C ଚାର୍ଜର ଦାମ ହେଉଛି ₹599.",
+    "meta": {
+      "model": "@cf/openai/gpt-oss-20b",
+      "language": "or",
+      "planner": "model_validated",
+      "tool": {
+        "name": "product_enquiry",
+        "status": "read",
+        "args": {
+          "product": "charger"
+        },
+        "result": "Demo USB-C charger: ₹599; stock available.",
+        "requiresConfirmation": false
+      },
+      "plannerMs": 726,
+      "sandbox": true
+    },
+    "done": {
+      "ttftMs": 599,
+      "firstDeltaMs": 1404,
+      "totalMs": 1504,
+      "generationMs": 699,
+      "plannerMs": 726,
+      "usage": {
+        "inputTokens": 498,
+        "outputTokens": 230,
+        "totalTokens": 728
+      },
+      "estimatedCostUsd": 0.0001686,
+      "knownUsage": {
+        "inputTokens": 498,
+        "outputTokens": 230,
+        "totalTokens": 728
+      },
+      "knownCostUsd": 0.0001686,
+      "usageCallsReported": 2,
+      "usageCallsAttempted": 2,
+      "evidence": "provider_stream",
+      "providerTerminator": "done_marker"
+    },
+    "error_events": [],
+    "events": [
+      {
+        "event": "meta",
+        "elapsed_ms": 3049.584,
+        "data": {
+          "model": "@cf/openai/gpt-oss-20b",
+          "language": "or",
+          "planner": "model_validated",
+          "tool": {
+            "name": "product_enquiry",
+            "status": "read",
+            "args": {
+              "product": "charger"
+            },
+            "result": "Demo USB-C charger: ₹599; stock available.",
+            "requiresConfirmation": false
+          },
+          "plannerMs": 726,
+          "sandbox": true
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3654.967,
+        "data": {
+          "text": "ଡ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3657.294,
+        "data": {
+          "text": "େ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3658.203,
+        "data": {
+          "text": "ମ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3662.224,
+        "data": {
+          "text": "ୋ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3668.663,
+        "data": {
+          "text": " USB"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3668.689,
+        "data": {
+          "text": "‑"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3677.93,
+        "data": {
+          "text": "C"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3683.734,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3683.761,
+        "data": {
+          "text": "ଚ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3687.24,
+        "data": {
+          "text": "ା"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3692.061,
+        "data": {
+          "text": "ର"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3692.087,
+        "data": {
+          "text": "୍"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3697.997,
+        "data": {
+          "text": "ଜ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3698.251,
+        "data": {
+          "text": "ର"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3706.51,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3707.166,
+        "data": {
+          "text": "ଦ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3712.419,
+        "data": {
+          "text": "ା"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3714.944,
+        "data": {
+          "text": "ମ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3716.089,
+        "data": {
+          "text": " "
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3718.924,
+        "data": {
+          "text": "ହ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3723.43,
+        "data": {
+          "text": "େ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3730.26,
+        "data": {
+          "text": "ଉ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3732.434,
+        "data": {
+          "text": "ଛ"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3736.46,
+        "data": {
+          "text": "ି"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3742.212,
+        "data": {
+          "text": " ₹"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3742.233,
+        "data": {
+          "text": "599"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3750.555,
+        "data": {
+          "text": "."
+        }
+      },
+      {
+        "event": "done",
+        "elapsed_ms": 3759.712,
+        "data": {
+          "ttftMs": 599,
+          "firstDeltaMs": 1404,
+          "totalMs": 1504,
+          "generationMs": 699,
+          "plannerMs": 726,
+          "usage": {
+            "inputTokens": 498,
+            "outputTokens": 230,
+            "totalTokens": 728
+          },
+          "estimatedCostUsd": 0.0001686,
+          "knownUsage": {
+            "inputTokens": 498,
+            "outputTokens": 230,
+            "totalTokens": 728
+          },
+          "knownCostUsd": 0.0001686,
+          "usageCallsReported": 2,
+          "usageCallsAttempted": 2,
+          "evidence": "provider_stream",
+          "providerTerminator": "done_marker"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "live-12",
+    "language": "en",
+    "status": 200,
+    "curl_exit": 0,
+    "timeout": false,
+    "completed_stream": true,
+    "client_ttft_ms": 3380.616,
+    "client_total_ms": 3584.41,
+    "delta_count": 42,
+    "expected_tool": "order_tracking",
+    "expected_status": "needs_input",
+    "actual_tool": "order_tracking",
+    "actual_status": "needs_input",
+    "route_match": true,
+    "reference_fact_match": true,
+    "answer": "I’m sorry, but I can only track the fictional orders VA‑1001, VA‑1002, or VA‑1003. Could you let me know which of those you’d like to check?",
+    "meta": {
+      "model": "@cf/openai/gpt-oss-20b",
+      "language": "en",
+      "planner": "model_validated",
+      "tool": {
+        "name": "order_tracking",
+        "status": "needs_input",
+        "args": {
+          "orderId": "unknown"
+        },
+        "result": "Use fictional order ID VA-1001, VA-1002 or VA-1003. Do not enter a real order number.",
+        "requiresConfirmation": false
+      },
+      "plannerMs": 718,
+      "sandbox": true
+    },
+    "done": {
+      "ttftMs": 658,
+      "firstDeltaMs": 1509,
+      "totalMs": 1694,
+      "generationMs": 843,
+      "plannerMs": 718,
+      "usage": {
+        "inputTokens": 461,
+        "outputTokens": 196,
+        "totalTokens": 657
+      },
+      "estimatedCostUsd": 0.000151,
+      "knownUsage": {
+        "inputTokens": 461,
+        "outputTokens": 196,
+        "totalTokens": 657
+      },
+      "knownCostUsd": 0.000151,
+      "usageCallsReported": 2,
+      "usageCallsAttempted": 2,
+      "evidence": "provider_stream",
+      "providerTerminator": "done_marker"
+    },
+    "error_events": [],
+    "events": [
+      {
+        "event": "meta",
+        "elapsed_ms": 2717.101,
+        "data": {
+          "model": "@cf/openai/gpt-oss-20b",
+          "language": "en",
+          "planner": "model_validated",
+          "tool": {
+            "name": "order_tracking",
+            "status": "needs_input",
+            "args": {
+              "orderId": "unknown"
+            },
+            "result": "Use fictional order ID VA-1001, VA-1002 or VA-1003. Do not enter a real order number.",
+            "requiresConfirmation": false
+          },
+          "plannerMs": 718,
+          "sandbox": true
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3380.62,
+        "data": {
+          "text": "I"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3392.326,
+        "data": {
+          "text": "’m"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3398.46,
+        "data": {
+          "text": " sorry"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3398.478,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3398.488,
+        "data": {
+          "text": " but"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3419.553,
+        "data": {
+          "text": " I"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3419.576,
+        "data": {
+          "text": " can"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3419.585,
+        "data": {
+          "text": " only"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3441.45,
+        "data": {
+          "text": " track"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3441.474,
+        "data": {
+          "text": " the"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3441.483,
+        "data": {
+          "text": " fictional"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3441.491,
+        "data": {
+          "text": " orders"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3441.498,
+        "data": {
+          "text": " VA"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3441.514,
+        "data": {
+          "text": "‑"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3449.17,
+        "data": {
+          "text": "100"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3449.409,
+        "data": {
+          "text": "1"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3449.426,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3452.088,
+        "data": {
+          "text": " VA"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3464.334,
+        "data": {
+          "text": "‑"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3465.527,
+        "data": {
+          "text": "100"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3470.953,
+        "data": {
+          "text": "2"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3478.367,
+        "data": {
+          "text": ","
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3488.764,
+        "data": {
+          "text": " or"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3489.092,
+        "data": {
+          "text": " VA"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3490.779,
+        "data": {
+          "text": "‑"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3490.794,
+        "data": {
+          "text": "100"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3490.803,
+        "data": {
+          "text": "3"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3509.88,
+        "data": {
+          "text": "."
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3510.023,
+        "data": {
+          "text": " Could"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3511.103,
+        "data": {
+          "text": " you"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3518.041,
+        "data": {
+          "text": " let"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3518.08,
+        "data": {
+          "text": " me"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3518.09,
+        "data": {
+          "text": " know"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3524.292,
+        "data": {
+          "text": " which"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3529.669,
+        "data": {
+          "text": " of"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3534.075,
+        "data": {
+          "text": " those"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3537.781,
+        "data": {
+          "text": " you"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3546.763,
+        "data": {
+          "text": "’d"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3547.496,
+        "data": {
+          "text": " like"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3557.114,
+        "data": {
+          "text": " to"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3557.15,
+        "data": {
+          "text": " check"
+        }
+      },
+      {
+        "event": "delta",
+        "elapsed_ms": 3560.555,
+        "data": {
+          "text": "?"
+        }
+      },
+      {
+        "event": "done",
+        "elapsed_ms": 3574.957,
+        "data": {
+          "ttftMs": 658,
+          "firstDeltaMs": 1509,
+          "totalMs": 1694,
+          "generationMs": 843,
+          "plannerMs": 718,
+          "usage": {
+            "inputTokens": 461,
+            "outputTokens": 196,
+            "totalTokens": 657
+          },
+          "estimatedCostUsd": 0.000151,
+          "knownUsage": {
+            "inputTokens": 461,
+            "outputTokens": 196,
+            "totalTokens": 657
+          },
+          "knownCostUsd": 0.000151,
+          "usageCallsReported": 2,
+          "usageCallsAttempted": 2,
+          "evidence": "provider_stream",
+          "providerTerminator": "done_marker"
+        }
+      }
+    ]
+  }
+]

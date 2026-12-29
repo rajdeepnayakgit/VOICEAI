@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+_site/
+benchmark/cache/
+benchmark/audio/
+benchmark/models/
+*.wav
+*.flac
+*.mp3

@@ -1,0 +1,24 @@
+name: VOICEAI regression and integration
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm run eval
+      - run: npm run build
+      - run: npm ci --prefix backend
+      - run: npm --prefix backend run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s benchmark -p 'test_metrics.py' -v

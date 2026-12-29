@@ -1,0 +1,14 @@
+[
+  {"id":"live-01","language":"en","text":"Hello. What can this fictional voice assistant help me with?","history":[],"tool":null,"status":null,"fact_groups":[]},
+  {"id":"live-02","language":"en","text":"How much are the demo wireless headphones and are they in stock?","history":[],"tool":"product_enquiry","status":"read","fact_groups":[["1,499","1499"],["stock","available"]]},
+  {"id":"live-03","language":"hi","text":"डेमो ब्लूटूथ स्पीकर की कीमत कितनी है?","history":[],"tool":"product_enquiry","status":"read","fact_groups":[["1,999","1999","१,९९९","१९९९"]]},
+  {"id":"live-04","language":"or","text":"ମୋର ଡେମୋ ଅର୍ଡର VA-1002 ର ସ୍ଥିତି କଣ?","history":[],"tool":"order_tracking","status":"read","fact_groups":[["dispatch","ପଠାଯାଇ","ପଠାଇ","ପ୍ରେରଣ","ପଠାଯାଇଛି"]]},
+  {"id":"live-05","language":"en","text":"Track demo order VA-1001 please.","history":[],"tool":"order_tracking","status":"read","fact_groups":[["packed","packaged"]]},
+  {"id":"live-06","language":"hi","text":"डेमो उत्पाद की वापसी की नीति क्या है?","history":[],"tool":"customer_support","status":"read","fact_groups":[["सात","7","७","seven"]]},
+  {"id":"live-07","language":"hi","text":"कल सुबह के लिए डेमो अपॉइंटमेंट बुक कर दीजिए।","history":[],"tool":"appointment_booking","status":"proposed","fact_groups":[]},
+  {"id":"live-08","language":"en","text":"I want to book a fictional appointment.","history":[],"tool":"appointment_booking","status":"needs_input","fact_groups":[]},
+  {"id":"live-09","language":"en","text":"Tomorrow at 10 am works for me.","history":[{"role":"user","content":"I want to book a fictional appointment."},{"role":"assistant","content":"Which day and time would you prefer for the demo proposal?"}],"tool":"appointment_booking","status":"proposed","fact_groups":[]},
+  {"id":"live-10","language":"en","text":"I want to speak to a human representative, in this demo only.","history":[],"tool":"human_handoff","status":"proposed","fact_groups":[]},
+  {"id":"live-11","language":"or","text":"ଡେମୋ USB-C ଚାର୍ଜର ଦାମ କେତେ?","history":[],"tool":"product_enquiry","status":"read","fact_groups":[["599","୫୯୯"]]},
+  {"id":"live-12","language":"en","text":"Track fictional order VA-9999.","history":[],"tool":"order_tracking","status":"needs_input","fact_groups":[]}
+]

@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "provenance": "Measured local CPU inference on FLEURS CC BY 4.0 public licensed human recordings. Offline faster-whisper tiny INT8, not the live browser Web Speech provider. Odia is an unsupported-language stress test. STT error rates may exceed 100%; no clipping. Unmeasured metrics are null.",
+  "languages": [
+    {
+      "count": 40,
+      "reference_words": 854,
+      "word_edits": 129,
+      "wer": 0.151054,
+      "reference_characters": 4096,
+      "character_edits": 270,
+      "cer": 0.065918,
+      "stt_p50_ms": 2393.637,
+      "stt_p95_ms": 5878.055,
+      "audio_seconds": 375.92,
+      "mean_realtime_factor": 0.304784,
+      "language_detection_correct": 40,
+      "language_detection_accuracy": 1.0,
+      "language": "English",
+      "provenance": "Actual public licensed human read speech"
+    },
+    {
+      "count": 40,
+      "reference_words": 1041,
+      "word_edits": 1443,
+      "wer": 1.386167,
+      "reference_characters": 4207,
+      "character_edits": 5719,
+      "cer": 1.359401,
+      "stt_p50_ms": 2026.858,
+      "stt_p95_ms": 4699.733,
+      "audio_seconds": 479.82,
+      "mean_realtime_factor": 0.214988,
+      "language_detection_correct": 35,
+      "language_detection_accuracy": 0.875,
+      "language": "Hindi",
+      "provenance": "Actual public licensed human read speech"
+    },
+    {
+      "count": 40,
+      "reference_words": 765,
+      "word_edits": 1705,
+      "wer": 2.228758,
+      "reference_characters": 4346,
+      "character_edits": 7082,
+      "cer": 1.629544,
+      "stt_p50_ms": 4087.515,
+      "stt_p95_ms": 9437.188,
+      "audio_seconds": 458.4,
+      "mean_realtime_factor": 0.494067,
+      "language_detection_correct": 0,
+      "language_detection_accuracy": 0.0,
+      "language": "Odia",
+      "provenance": "Actual public licensed human read speech; unsupported Odia auto-detection stress test"
+    }
+  ],
+  "summary": {
+    "utterances": 120,
+    "count": 120,
+    "reference_words": 2660,
+    "word_edits": 3277,
+    "wer": 1.231955,
+    "reference_characters": 12649,
+    "character_edits": 13071,
+    "cer": 1.033362,
+    "stt_p50_ms": 2900.272,
+    "stt_p95_ms": 7665.814,
+    "audio_seconds": 1314.14,
+    "mean_realtime_factor": 0.338024,
+    "language_detection_correct": 75,
+    "language_detection_accuracy": 0.625,
+    "llm_ttft_ms": null,
+    "tts_first_audio_ms": null,
+    "eos_to_audible_ms": null,
+    "e2e_p50_ms": null,
+    "e2e_p95_ms": null,
+    "barge_in_ms": null,
+    "tool_accuracy": 0.9333333333333333,
+    "task_completion": 0.9333333333333333,
+    "estimated_cost_per_conversation": null,
+    "tool_metric_provenance": "Offline deterministic typed sandbox router; exact tool + structured arguments + status + confirmation, no real actions. Same-suite before/after regression."
+  },
+  "speech_benchmark": {
+    "source": {
+      "dataset": "google/fleurs",
+      "license": "CC BY 4.0",
+      "revision": "3dfbbb3b3cfb7d48550c24defda9876bbb73f8ac",
+      "split": "test",
+      "selection": "first 40 unique sentence IDs per language in parquet row order, nonempty audio and reference, duration <=30 seconds",
+      "dataset_url": "https://huggingface.co/datasets/google/fleurs",
+      "paper": "Conneau et al., FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech (2022), https://arxiv.org/abs/2205.12446"
+    },
+    "model": {
+      "repository": "Systran/faster-whisper-tiny",
+      "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+      "upstream": "OpenAI Whisper tiny multilingual",
+      "compute_type": "int8",
+      "device": "cpu",
+      "threads": 4,
+      "beam_size": 1,
+      "language_selection": "automatic; no explicit language passed to model",
+      "vad_filter": false,
+      "condition_on_previous_text": false,
+      "temperature": 0,
+      "model_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+      "warning": "Whisper tiny has no Odia language token. Odia is an explicitly experimental unsupported-language test; auto-detection may select another language and output another script."
+    },
+    "environment": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "processor": "AMD EPYC 7763 64-Core Processor",
+      "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "packages": {
+        "faster-whisper": "1.2.1",
+        "ctranslate2": "4.6.0",
+        "av": "19.1.0",
+        "pyarrow": "25.0.1",
+        "numpy": "2.6.0"
+      }
+    },
+    "data_sha256": {
+      "en_us": "6428a4d04d3aac29e16b45e039bb1470a8bd7aa334cf92f7984c9c520d1f234d",
+      "hi_in": "8a0be26c5584c1478233a6f47fb90275c713f72565327ea1da76c9f1cd5dd38b",
+      "or_in": "2444c284787aee54a0826cdd1fc20274710460c52e701003096596ca5a493c75"
+    },
+    "normalization": "Unicode NFC, casefold, retain letters/marks/digits, map other characters to space, collapse whitespace; CER excludes whitespace; no transliteration or number expansion.",
+    "latency": "wall clock from passing already downloaded encoded audio to transcribe until all decoded text segments returned, includes FFmpeg process startup, 16 kHz mono PCM decoding and model language detection; excludes network/download/model initialization, warmup and disk read; nearest-rank P50/P95; not streaming partial or browser latency"
+  },
+  "tool_benchmark": {
+    "provenance": "Actual execution of deterministic backend sandbox router on original fictional typed fixtures. No hosted LLM, STT, TTS, real actions or booking completion measured. Complete means expected tool + arguments + status + confirmation property; a proposal is not a booking.",
+    "count": 90,
+    "correct_tool": 84,
+    "tool_accuracy": 0.9333333333333333,
+    "correct_complete": 84,
+    "task_completion": 0.9333333333333333,
+    "cohorts": {
+      "smoke": {
+        "count": 72,
+        "correct_tool": 72,
+        "tool_accuracy": 1,
+        "correct_complete": 72,
+        "task_completion": 1
+      },
+      "challenge": {
+        "count": 18,
+        "correct_tool": 12,
+        "tool_accuracy": 0.6666666666666666,
+        "correct_complete": 12,
+        "task_completion": 0.6666666666666666
+      }
+    },
+    "languages": [
+      {
+        "language": "en",
+        "count": 30,
+        "correct_tool": 28,
+        "tool_accuracy": 0.9333333333333333,
+        "correct_complete": 28,
+        "task_completion": 0.9333333333333333
+      },
+      {
+        "language": "hi",
+        "count": 30,
+        "correct_tool": 28,
+        "tool_accuracy": 0.9333333333333333,
+        "correct_complete": 28,
+        "task_completion": 0.9333333333333333
+      },
+      {
+        "language": "or",
+        "count": 30,
+        "correct_tool": 28,
+        "tool_accuracy": 0.9333333333333333,
+        "correct_complete": 28,
+        "task_completion": 0.9333333333333333
+      }
+    ],
+    "before_negation_fix": {
+      "provenance": "Actual execution of deterministic backend sandbox router on original fictional typed fixtures. No hosted LLM, STT, TTS, real actions or booking completion measured. Complete means expected tool + arguments + status + confirmation property; a proposal is not a booking.",
+      "count": 90,
+      "correct_tool": 78,
+      "tool_accuracy": 0.8666666666666667,
+      "correct_complete": 78,
+      "task_completion": 0.8666666666666667,
+      "cohorts": {
+        "smoke": {
+          "count": 72,
+          "correct_tool": 72,
+          "tool_accuracy": 1,
+          "correct_complete": 72,
+          "task_completion": 1
+        },
+        "challenge": {
+          "count": 18,
+          "correct_tool": 6,
+          "tool_accuracy": 0.3333333333333333,
+          "correct_complete": 6,
+          "task_completion": 0.3333333333333333
+        }
+      },
+      "languages": [
+        {
+          "language": "en",
+          "count": 30,
+          "correct_tool": 26,
+          "tool_accuracy": 0.8666666666666667,
+          "correct_complete": 26,
+          "task_completion": 0.8666666666666667
+        },
+        {
+          "language": "hi",
+          "count": 30,
+          "correct_tool": 26,
+          "tool_accuracy": 0.8666666666666667,
+          "correct_complete": 26,
+          "task_completion": 0.8666666666666667
+        },
+        {
+          "language": "or",
+          "count": 30,
+          "correct_tool": 26,
+          "tool_accuracy": 0.8666666666666667,
+          "correct_complete": 26,
+          "task_completion": 0.8666666666666667
+        }
+      ]
+    }
+  },
+  "notes": "Tool accuracy and scenario completion: 84/90 offline typed deterministic sandbox cases, never real business actions. Same-suite rerun after negation safety fix, not independent LLM accuracy. Local CPU Whisper is not the browser recognizer; Odia is unsupported by that model. Local English TTS first PCM and synthetic controller cancellation timings are separate from acoustic first-audio and barge-in targets. Unmeasured KPIs remain N/A.",
+  "tts_benchmark": {
+    "provenance": "Actual CPU FFmpeg libflite SLT English synthesis of original fictional response sentences. Offline first 512 PCM bytes returned; includes process startup and synthesis, not first audible speaker output, not deployed Web Speech vendor, and no Hindi/Odia synthesis measurement. No raw audio retained.",
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "language": "English",
+    "count": 20,
+    "tts_first_pcm_p50_ms": 364.465,
+    "tts_first_pcm_p95_ms": 608.994
+  },
+  "controller_benchmark": {
+    "provenance": "Actual Node performance.now() elapsed times around local abort and mock speech cancellation dispatch; 100 deterministic synthetic VAD energy trials with mocked SSE/synthesis. Not physical detection, speech cutoff, or provider cancellation acknowledgment.",
+    "trials": 100,
+    "successful": 100,
+    "dispatch": {
+      "p50_ms": 0.030225999999998976,
+      "p95_ms": 0.38208500000001777,
+      "max_ms": 1.350595999999996
+    },
+    "outer_dispatch": {
+      "p50_ms": 0.03195899999997209,
+      "p95_ms": 0.38530099999999834,
+      "max_ms": 1.794005999999996
+    },
+    "simulated_detection": {
+      "p50_ms": 128,
+      "p95_ms": 128,
+      "max_ms": 128
+    },
+    "sample_interval_ms": 16,
+    "threshold_rms": 0.035,
+    "synthetic_rms": 0.08,
+    "hold_ms": 120
+  },
+  "hosted": {
+    "provenance": "Actual hosted Worker SSE, fixed pre-registered fictional typed turns; no live speech input/audio or acoustic latency inference. All request and first-delta timings measured at the client; Worker TTFT excludes planner. Tool/task proxy is exact expected tool/status and required fact aliases (a safe proposal is not a real booking).",
+    "planned": 12,
+    "attempted": 12,
+    "completed": 11,
+    "failed": 1,
+    "ttft_p50_ms": 660,
+    "ttft_p95_ms": 1221,
+    "client_first_token_p50_ms": 3743.341,
+    "client_first_token_p95_ms": 5949.346,
+    "total_p50_ms": 4104.167,
+    "total_p95_ms": 6062.307,
+    "tool_accuracy": 0.9090909090909091,
+    "tool_accuracy_n": 11,
+    "tool_correct": 10,
+    "task_completion": 0.8181818181818182,
+    "task_completion_n": 11,
+    "task_correct": 9,
+    "known_input_tokens": 5256,
+    "known_output_tokens": 2400,
+    "known_total_tokens": 7656,
+    "usage_complete_count": 11,
+    "average_complete_total_tokens": 696.0,
+    "estimated_cost_usd": 0.0017712000000000001,
+    "estimated_cost_count": 11,
+    "average_known_cost_per_turn_usd": 0.00016101818181818182,
+    "complete_cost_count": 11,
+    "average_complete_cost_per_turn_usd": 0.00016101818181818182,
+    "total_delta_events": 361,
+    "notes": "Typed LLM-stream timings are not end-of-speech-to-first-audible-response. Provider list-value estimates are not billed costs; missing usage remains unavailable. Sample is small, no production accuracy SLA. One provider empty-response failure (live-06) is retained; 9/12 attempted matched strict task proxy. Odia order answer was factually consistent with the fixed order data but missed the preregistered alias; score unchanged. An authoritative localized fictional-demo notice now precedes proposal speech after observing potentially ambiguous handoff wording. No real booking or contact."
+  }
+}
