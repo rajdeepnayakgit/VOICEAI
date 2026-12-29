@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SfTY3W8FY4Vqi3Rcg2cWKHwMgUWNUgZh3TgDAILRveA='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src 'none'; font-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1zw9grECaX8Rm7lrVJ7GRRNeW+ZFieIgNA47STVCEUI='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; media-src 'none'; font-src 'none'; frame-src 'none'; worker-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="VOICEAI — a multilingual business AI call agent demo.">
@@ -301,7 +301,9 @@ body{background:radial-gradient(ellipse at 73% -10%,#204256 0,transparent 48%),r
       if(!obj(saved))return base;
       const agents=Array.isArray(saved.agents)?saved.agents.slice(0,MAX_AGENTS).filter(obj).map(a=>({
         name:textField(a.name),role:allowed(a.role,ROLES,"Customer Support"),
-        lang:allowed(a.lang,AGENT_LANGUAGES,"English"),icon:"🤖"
+        lang:allowed(a.lang,AGENT_LANGUAGES,"English"),
+        // Icons are derived from a canonical agent identity, never from stored markup.
+        icon:DEFAULT_DATA.agents.find(d=>d.name===a.name&&d.role===a.role&&d.lang===a.lang)?.icon??"🤖"
       })).filter(a=>a.name):[];
       const calls=Array.isArray(saved.calls)?saved.calls.slice(0,MAX_CALLS).filter(obj).map(c=>({
         customer:textField(c.customer,"Guest"), agent:textField(c.agent,"Demo agent"),
