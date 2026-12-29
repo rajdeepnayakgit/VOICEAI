@@ -136,3 +136,9 @@ test('default browser fetch is called with global receiver (native fetch require
   const controller=new RealtimeSession();assert.equal(await controller.send('Book a slot',{consent:true}),true);assert.equal(calls,1);
  }finally{globalThis.fetch=saved;}
 });
+test('deployed browser module URLs are content-versioned to avoid cached broken releases',()=>{
+ const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url));
+ const v=f=>crypto.createHash('sha256').update(read(f)).digest('hex').slice(0,12);
+ assert.ok(read('index.html').toString().includes('./voice/app.mjs?v='+v('voice/app.mjs')));
+ assert.ok(read('voice/app.mjs').toString().includes('./realtime-core.mjs?v='+v('voice/realtime-core.mjs')));
+});
