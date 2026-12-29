@@ -149,7 +149,7 @@ const validUsage=v=>typeof v==='number'&&Number.isInteger(v)&&v>=0?v:null;
 const cleanUsage=v=>v&&typeof v==='object'?{inputTokens:validUsage(v.inputTokens),outputTokens:validUsage(v.outputTokens),totalTokens:validUsage(v.totalTokens)}:null;
 /** One bounded voice/text session. All turns and telemetry remain tab-local. */
 export class RealtimeSession{
-  constructor({fetcher=globalThis.fetch,clock=()=>performance.now(),speak=()=>false,cancelSpeech=()=>{},onChange=()=>{},onNotice=()=>{}}={}){
+  constructor({fetcher=(...args)=>globalThis.fetch(...args),clock=()=>performance.now(),speak=()=>false,cancelSpeech=()=>{},onChange=()=>{},onNotice=()=>{}}={}){
     this.fetcher=fetcher;this.clock=clock;this.speak=speak;this.cancelSpeech=cancelSpeech;this.onChange=onChange;this.onNotice=onNotice;
     this.history=[];this.transcript=[];this.metrics=[];this.tools=[];this.ledger=new SandboxLedger();this.active=null;this.speaking=false;this.speakingId=null;this.sequence=0;this.status='Ready';
   }

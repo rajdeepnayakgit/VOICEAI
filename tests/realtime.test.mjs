@@ -129,3 +129,10 @@ test('simulator hash remains unchanged; realtime has exact network allowlist, co
  assert.ok(app.includes('navigator.mediaDevices.getUserMedia'));assert.ok(app.includes('getFloatTimeDomainData'));assert.ok(app.includes('rec.interimResults=true'));assert.ok(app.includes('session.interrupt(\'local VAD\')'));
  assert.ok(!/MediaRecorder|localStorage|sessionStorage|indexedDB/.test(app));
 });
+test('default browser fetch is called with global receiver (native fetch requires Window)',async()=>{
+ const saved=globalThis.fetch;let calls=0;
+ try{
+  globalThis.fetch=function(_url,_options){assert.equal(this,globalThis,'fetch must retain its native Window receiver');calls++;return Promise.resolve(success());};
+  const controller=new RealtimeSession();assert.equal(await controller.send('Book a slot',{consent:true}),true);assert.equal(calls,1);
+ }finally{globalThis.fetch=saved;}
+});
