@@ -1,6 +1,6 @@
 import { TOOL_NAMES, routeTool, resolveTool, validateIntent, normalize } from './tools.mjs';
 export const MODEL='@cf/openai/gpt-oss-20b';
-export const VERSION='voiceai-realtime-1.0.0';
+export const VERSION='voiceai-realtime-1.0.1';
 export const MAX_BODY=14000, MAX_TEXT=500, MAX_HISTORY=8, MAX_HISTORY_CHARS=4800, MAX_MESSAGE=750;
 export const DAILY_CAP=40, PER_IP_MINUTE=6;
 const MAX_OUTPUT_CHARS=2400, MAX_PROVIDER_FRAME=64000, MAX_PROVIDER_BYTES=240000, TOTAL_TIMEOUT_MS=35000;

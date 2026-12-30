@@ -10,11 +10,21 @@ export const SLOTS=['morning','afternoon','evening','10:00','11:00','14:00','15:
 export function normalize(text){return String(text??'').normalize('NFKC').toLowerCase().replace(/[\u200b-\u200d\u2060\ufeff]/g,'').replace(/[०-९]/g,c=>String(c.charCodeAt(0)-0x966)).replace(/[୦-୯]/g,c=>String(c.charCodeAt(0)-0xb66));}
 export function validDay(x){if(DAYS.includes(x))return true;if(typeof x!=='string'||!/^(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(x))return false;const d=new Date(x+'T00:00:00Z');return Number.isFinite(d.valueOf())&&d.toISOString().slice(0,10)===x;}
 const LANG_DAY=[['today',/\btoday\b|आज|ଆଜି/u],['tomorrow',/\btomorrow\b|कल|ଆସନ୍ତାକାଲି|କାଲି/u],['monday',/\bmonday\b|सोमवार|ସୋମବାର/u],['tuesday',/\btuesday\b|मंगलवार|ମଙ୍ଗଳବାର/u],['wednesday',/\bwednesday\b|बुधवार|ବୁଧବାର/u],['thursday',/\bthursday\b|गुरुवार|ବୃହସ୍ପତିବାର/u],['friday',/\bfriday\b|शुक्रवार|ଶୁକ୍ରବାର/u],['saturday',/\bsaturday\b|शनिवार|ଶନିବାର/u]];
-function extractDay(t){const found=t.match(/\b20\d{2}-\d{2}-\d{2}\b/)?.[0];if(found)return validDay(found)?found:undefined;return LANG_DAY.find(([,pattern])=>pattern.test(t))?.[0]}
+const DATE_REFERENCE=/\b20\d{2}-\d{1,2}-\d{1,2}\b/u;
+const UNSUPPORTED_DAY=/\bsunday\b|रविवार|ରବିବାର/u;
+function extractDay(t){const found=t.match(DATE_REFERENCE)?.[0];if(found)return validDay(found)?found:undefined;if(UNSUPPORTED_DAY.test(t))return undefined;return LANG_DAY.find(([,pattern])=>pattern.test(t))?.[0]}
+function mentionsDay(t){return DATE_REFERENCE.test(t)||UNSUPPORTED_DAY.test(t)||LANG_DAY.some(([,pattern])=>pattern.test(t))}
+const CLOCK_REFERENCE=/\b\d{1,2}:\d{2}\b/u;
+const MERIDIEM_REFERENCE=/\b\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)\b/u;
+const BARE_CLOCK_REFERENCE=/\b(?:at|around)\s*\d{1,2}\b/u;
+function mentionsClock(t){return CLOCK_REFERENCE.test(t)||MERIDIEM_REFERENCE.test(t)||BARE_CLOCK_REFERENCE.test(t)}
 function extractSlot(t){
- const time=t.match(/(?:^|[^\d])(10|11|14|15|16):00(?:$|[^\d])/)?.[1];if(time)return time+':00';
- const am=t.match(/\b(10|11)\s*(?:a\.?m\.?|am)\b/)?.[1];if(am)return am+':00';
- const pm=t.match(/\b([234])\s*(?:p\.?m\.?|pm)\b/)?.[1];if(pm)return String(Number(pm)+12)+':00';
+ // Exact clock values outrank vague periods. Unsupported explicit time
+ // must not degrade into "morning" or silently recover an older slot.
+ const meridiem=t.match(/\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?\b/u);
+ if(meridiem){const hour=Number(meridiem[1]);if(hour<1||hour>12||meridiem[2]&&meridiem[2]!=='00')return undefined;const value=String(hour%12+(meridiem[3]==='p'?12:0)).padStart(2,'0')+':00';return SLOTS.includes(value)?value:undefined;}
+ const time=t.match(CLOCK_REFERENCE)?.[0];if(time)return SLOTS.includes(time)?time:undefined;
+ if(BARE_CLOCK_REFERENCE.test(t))return undefined;
  if(/(?:सुबह|ସକାଳେ?)\s*(?:10|दस|ଦଶ)\s*(?:बजे|ଟା)?/u.test(t))return '10:00';
  if(/(?:सुबह|ସକାଳେ?)\s*(?:11|ग्यारह|ଏଗାର)\s*(?:बजे|ଟା)?/u.test(t))return '11:00';
  if(/\b(?:morning|forenoon)\b|सुबह|सवेरे|ସକାଳ/u.test(t))return 'morning';
@@ -44,10 +54,10 @@ export function inferIntent(text){const t=normalize(text);
 }
 function lastUsers(history){return Array.isArray(history)?history.filter(x=>x?.role==='user'&&typeof x.content==='string').slice(-3).reverse().map(x=>normalize(x.content)):[];}
 function contextualIntent(text,history){const latest=normalize(text),direct=inferIntent(latest);if(direct)return direct;
- if(!negatesAction(latest,'appointment_booking')&&(extractDay(latest)||extractSlot(latest)||/^\s*(?:yes|okay|ok|please|sure|हाँ|हां|ठीक|ହଁ|ଠିକ)\s*[.!।]?$/u.test(latest))){const previous=lastUsers(history).map(inferIntent).find(Boolean);if(previous==='appointment_booking')return previous;}
+ if(!negatesAction(latest,'appointment_booking')&&(mentionsDay(latest)||mentionsClock(latest)||extractSlot(latest)||/^\s*(?:yes|okay|ok|please|sure|हाँ|हां|ठीक|ହଁ|ଠିକ)\s*[.!।]?$/u.test(latest))){for(const previous of lastUsers(history)){if(negatesAction(previous,'appointment_booking'))break;const purpose=inferIntent(previous);if(purpose)return purpose==='appointment_booking'?purpose:null;}}
  return null;
 }
-function contextFields(name,text,history){const latest=normalize(text),previous=lastUsers(history);const related=[];for(const p of previous){const type=inferIntent(p);if(type&&type!==name)break;related.push(p);if(type===name)break;}return [latest,...related]}
+function contextFields(name,text,history){const latest=normalize(text),previous=lastUsers(history);const related=[];for(const p of previous){if((name==='appointment_booking'||name==='human_handoff')&&negatesAction(p,name))break;const type=inferIntent(p);if(type&&type!==name)break;related.push(p);if(type===name)break;}return [latest,...related]}
 export function validateIntent(value){if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==1||!Object.hasOwn(value,'name'))return null;return value.name==='none'||TOOL_NAMES.includes(value.name)?value.name:null;}
 export function validateArgs(name,args){if(!args||typeof args!=='object'||Array.isArray(args))return false;const keys=Object.keys(args);
  if(name==='appointment_booking')return keys.every(k=>['day','slot'].includes(k))&&(!Object.hasOwn(args,'day')||validDay(args.day))&&(!Object.hasOwn(args,'slot')||SLOTS.includes(args.slot));
@@ -67,15 +77,18 @@ export function executeTool(name,args){if(!validateArgs(name,args))throw new Typ
  if(name==='order_tracking')return {name,status:args.orderId==='unknown'?'needs_input':'read',args,result:args.orderId==='unknown'?'Use fictional order ID VA-1001, VA-1002 or VA-1003. Do not enter a real order number.':ORDERS[args.orderId],requiresConfirmation:false};
  return {name,status:'proposed',args,result:'Propose a fictional human handoff. Confirm locally to record it; no actual person or telephone is contacted.',requiresConfirmation:true};
 }
-export function resolveTool(name,text,history=[]){if(!TOOL_NAMES.includes(name))return null;const fields=contextFields(name,text,history);const latest=fields[0],joined=fields.join(' ');
+export function resolveTool(name,text,history=[]){if(!TOOL_NAMES.includes(name))return null;const fields=contextFields(name,text,history);
  // For a side-effect-like proposal, require explicit user evidence of the
  // requested action (or an appointment date/time follow-up in context).
  if((name==='appointment_booking'||name==='human_handoff')&&contextualIntent(text,history)!==name)return null;
  let args;
  if(name==='appointment_booking'){
-   const day=fields.map(extractDay).find(Boolean),slot=fields.map(extractSlot).find(Boolean);args={...(day?{day}:{}),...(slot?{slot}:{})};
+   // A new but invalid date/time is still a correction: stop at that field
+   // instead of borrowing a previously valid value behind the user's back.
+   const dayField=fields.find(mentionsDay),slotField=fields.find(x=>mentionsClock(x)||extractSlot(x));
+   const day=dayField?extractDay(dayField):undefined,slot=slotField?extractSlot(slotField):undefined;args={...(day?{day}:{}),...(slot?{slot}:{})};
  }else if(name==='product_enquiry'){const product=fields.map(findProduct).find(p=>p!=='catalog')||'catalog';args={product};}
- else if(name==='order_tracking'){const id=joined.match(/\bva\s*[- ]?\s*(100[123])\b/)?.[1];args={orderId:id?'VA-'+id:'unknown'};}
+ else if(name==='order_tracking'){const candidate=fields.map(f=>f.match(/\bva\s*[- ]?\s*(\d+)\b/)?.[1]).find(Boolean);args={orderId:['1001','1002','1003'].includes(candidate)?'VA-'+candidate:'unknown'};}
  else if(name==='customer_support'){args={category:fields.map(findSupport).find(p=>p!=='general')||'general'};}
  else{args={channel:'sandbox'};}
  return executeTool(name,args);

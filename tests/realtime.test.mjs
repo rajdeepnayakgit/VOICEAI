@@ -142,3 +142,13 @@ test('deployed browser module URLs are content-versioned to avoid cached broken 
  assert.ok(read('index.html').toString().includes('./voice/app.mjs?v='+v('voice/app.mjs')));
  assert.ok(read('voice/app.mjs').toString().includes('./realtime-core.mjs?v='+v('voice/realtime-core.mjs')));
 });
+
+test('completed idle proposal is declined on consent withdrawal and leaving view',async()=>{
+ for(const reason of ['AI consent withdrawn','speech consent withdrawn','tab hidden','view changed','manual']){
+  const controller=new RealtimeSession({fetcher:async()=>success()});
+  assert.equal(await controller.send('Book appointment',{consent:true}),true);
+  assert.ok(controller.ledger.pending);assert.equal(controller.active,null);
+  assert.equal(controller.interrupt(reason),null);assert.equal(controller.ledger.pending,null);
+  assert.equal(controller.ledger.records.at(-1).status,'declined');assert.equal(controller.confirm(true),null);
+ }
+});

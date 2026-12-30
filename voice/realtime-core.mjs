@@ -175,7 +175,13 @@ export class RealtimeSession{
   interrupt(reason='manual'){
     const turn=this.active;
     const playbackId=this.speakingId;
-    if(!turn&&playbackId===null)return null;
+    // A completed turn can leave a proposal pending with no audio or network
+    // activity. Consent withdrawal, view changes and explicit interrupt must
+    // still discard it; do not leave an abandoned proposal confirmable.
+    if(!turn&&playbackId===null){
+      if(this.ledger.pending){this.tools.push(this.ledger.resolve(false));this.tools=this.tools.slice(-30);this.status='Interrupted';this.changed();}
+      return null;
+    }
     const start=this.clock();
     this.active=null;this.sequence++;this.speakingId=null;this.speaking=false;
     if(turn){turn.controller.abort();turn.row.interrupted=true;turn.metric.result='interrupted';turn.metric.clientTotalMs=Math.max(0,this.clock()-turn.metric.startedAt);if(asText(turn.row.text))this.remember('assistant',turn.row.text);this.appendMetric(turn.metric);}
