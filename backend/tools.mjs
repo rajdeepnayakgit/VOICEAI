@@ -17,16 +17,40 @@ function mentionsDay(t){return DATE_REFERENCE.test(t)||UNSUPPORTED_DAY.test(t)||
 const CLOCK_REFERENCE=/\b\d{1,2}:\d{2}\b/u;
 const MERIDIEM_REFERENCE=/\b\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)\b/u;
 const BARE_CLOCK_REFERENCE=/\b(?:at|around)\s*\d{1,2}\b/u;
-function mentionsClock(t){return CLOCK_REFERENCE.test(t)||MERIDIEM_REFERENCE.test(t)||BARE_CLOCK_REFERENCE.test(t)}
+// Normalize speech recognition that writes an hour as a word instead of digits.
+const HOUR_WORDS={
+ 'एक':1,'दो':2,'तीन':3,'चार':4,'पाँच':5,'पांच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,'ग्यारह':11,'बारह':12,
+ 'ଏକ':1,'ଦୁଇ':2,'ତିନି':3,'ଚାରି':4,'ପାଞ୍ଚ':5,'ଛଅ':6,'ସାତ':7,'ଆଠ':8,'ନଅ':9,'ଦଶ':10,'ଏଗାର':11,'ବାର':12
+};
+const HOUR_TOKEN='(?:\\d{1,2}|(?:'+Object.keys(HOUR_WORDS).join('|')+')(?=\\s*(?:बजे|ଟା|[.!?।]|$)))';
+// Require a clock unit for a word before a noun, e.g. “एक अपॉइंटमेंट”
+// means one appointment and does not specify a one o'clock start.
+const LOCAL_HOUR=new RegExp('(सुबह|सवेरे|दोपहर|शाम|ସକାଳେ?|ମଧ୍ୟାହ୍ନ|ଅପରାହ୍ନ|ଦିପହର|ସନ୍ଧ୍ୟା)\\s*(?:को\\s+)?('+HOUR_TOKEN+')(?::(\\d{2}))?(?=बजे|ଟା|$|[^\\p{L}\\p{M}\\d:])','u');
+const LOCAL_HOUR_UNIT=new RegExp('(?<![\\p{L}\\p{M}\\d])'+HOUR_TOKEN+'\\s*(?:बजे|ଟା)','u');
+function mentionsClock(t){
+ return CLOCK_REFERENCE.test(t)||MERIDIEM_REFERENCE.test(t)||BARE_CLOCK_REFERENCE.test(t)||LOCAL_HOUR.test(t)||LOCAL_HOUR_UNIT.test(t);
+}
+function clockSlot(hour,minute,pm){
+ if(hour<1||hour>12||minute&&minute!=='00')return undefined;
+ const value=String(hour%12+(pm?12:0)).padStart(2,'0')+':00';
+ return SLOTS.includes(value)?value:undefined;
+}
 function extractSlot(t){
  // Exact clock values outrank vague periods. Unsupported explicit time
  // must not degrade into "morning" or silently recover an older slot.
  const meridiem=t.match(/\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?\b/u);
- if(meridiem){const hour=Number(meridiem[1]);if(hour<1||hour>12||meridiem[2]&&meridiem[2]!=='00')return undefined;const value=String(hour%12+(meridiem[3]==='p'?12:0)).padStart(2,'0')+':00';return SLOTS.includes(value)?value:undefined;}
+ if(meridiem)return clockSlot(Number(meridiem[1]),meridiem[2],meridiem[3]==='p');
+ const local=t.match(LOCAL_HOUR);
+ if(local){
+  const morning=/^(?:सुबह|सवेरे|ସକାଳେ?)$/u.test(local[1]);
+  const hour=HOUR_WORDS[local[2]]??Number(local[2]);
+  // Keep 24-hour afternoon clocks, but never turn an unsupported hour
+  // into a vague period or into a different slot from a previous turn.
+  if(hour>12&&!morning)return clockSlot(hour-12,local[3],true);
+  return clockSlot(hour,local[3],!morning);
+ }
  const time=t.match(CLOCK_REFERENCE)?.[0];if(time)return SLOTS.includes(time)?time:undefined;
- if(BARE_CLOCK_REFERENCE.test(t))return undefined;
- if(/(?:सुबह|ସକାଳେ?)\s*(?:10|दस|ଦଶ)\s*(?:बजे|ଟା)?/u.test(t))return '10:00';
- if(/(?:सुबह|ସକାଳେ?)\s*(?:11|ग्यारह|ଏଗାର)\s*(?:बजे|ଟା)?/u.test(t))return '11:00';
+ if(BARE_CLOCK_REFERENCE.test(t)||LOCAL_HOUR_UNIT.test(t))return undefined;
  if(/\b(?:morning|forenoon)\b|सुबह|सवेरे|ସକାଳ/u.test(t))return 'morning';
  if(/\b(?:afternoon|noon)\b|दोपहर|ମଧ୍ୟାହ୍ନ|ଅପରାହ୍ନ|ଦିପହର/u.test(t))return 'afternoon';
  if(/\b(?:evening)\b|शाम|ସନ୍ଧ୍ୟା/u.test(t))return 'evening';
@@ -36,16 +60,32 @@ function findSupport(t){if(/\b(?:returns?|refunds?|exchange|replace)\b|वाप
 // Explicit negative action instructions suppress the proposal route. Read-only
 // intents elsewhere in the same utterance can still be handled normally.
 function negatesAction(t,name){
+ // Standalone refusals also end the prior booking context.
+ if(name==='appointment_booking'&&(
+  /^(?:actually[, ]+)?(?:please\s+)?(?:cancel(?: (?:it|this|that))?|stop|never\s*mind|no(?: thanks)?|नहीं|रद्द करो|ନା|ବାତିଲ କରନ୍ତୁ)[.!?।\s]*$/u.test(t.trim())||
+  (/^(?:(?:no[, ]+)?not\b|नहीं|ନା[, ।])/u.test(t.trim())&&(mentionsDay(t)||mentionsClock(t)||extractSlot(t)))
+ ))return true;
  const human=name==='human_handoff';
- const target=human?'(?:human|person|representative|supervisor|manager|transfer|handoff|escalate|live agent|agent)':'(?:book|appointment|schedule|reservation|meeting|consultation)';
+ const target=human?'(?:human|person|representative|supervisor|manager|transfer|handoff|escalate|live agent|agent)':'(?:book(?:ings?)?|appointments?|(?:re)?schedule|reservations?|meetings?|consultations?)';
  const en=new RegExp('(?:\\b(?:do not|don[’\']t|dont|never|not|no|cancel|stop)\\b)[^.!?;]{0,38}\\b'+target+'\\b','iu');
- const hi=human?/(?:इंसान|मानव|प्रतिनिधि|मैनेजर|ट्रांसफर).{0,22}(?:मत|नहीं)|(?:मत|नहीं).{0,18}(?:इंसान|मानव|प्रतिनिधि|मैनेजर|ट्रांसफर)/u:/(?:अपॉइंटमेंट|बुकिंग|बुक कर|मुलाकात|नियुक्ति).{0,22}(?:मत|नहीं|रद्द)|(?:मत|नहीं|रद्द).{0,18}(?:अपॉइंटमेंट|बुकिंग|बुक कर|मुलाकात|नियुक्ति)/u;
- const or=human?/(?:ମଣିଷ|ପ୍ରତିନିଧି|ମ୍ୟାନେଜର|କର୍ମଚାରୀ).{0,22}(?:ନାହିଁ|ନୁହେଁ|କରନ୍ତୁ ନାହିଁ)|(?:ନାହିଁ|ନୁହେଁ).{0,18}(?:ମଣିଷ|ପ୍ରତିନିଧି|ମ୍ୟାନେଜର|କର୍ମଚାରୀ)/u:/(?:ଆପଏଣ୍ଟମେଣ୍ଟ|ବୁକ|ସାକ୍ଷାତ|ନିଯୁକ୍ତି).{0,22}(?:ନାହିଁ|ନୁହେଁ|ବାତିଲ)|(?:ନାହିଁ|ନୁହେଁ|ବାତିଲ).{0,18}(?:ଆପଏଣ୍ଟମେଣ୍ଟ|ବୁକ|ସାକ୍ଷାତ|ନିଯୁକ୍ତି)/u;
+ const hi=human?/(?:इंसान|मानव|प्रतिनिधि|मैनेजर|ट्रांसफर).{0,22}(?:मत|नहीं)|(?:मत|नहीं).{0,18}(?:इंसान|मानव|प्रतिनिधि|मैनेजर|ट्रांसफर)/u:/(?:अपॉइंटमेंट|बुकिंग|बुक कर|मुलाकात|नियुक्ति|कार्यक्रम).{0,22}(?:मत|नहीं|रद्द)|(?:मत|नहीं|रद्द).{0,18}(?:अपॉइंटमेंट|बुकिंग|बुक कर|मुलाकात|नियुक्ति|कार्यक्रम)/u;
+ const or=human?/(?:ମଣିଷ|ପ୍ରତିନିଧି|ମ୍ୟାନେଜର|କର୍ମଚାରୀ).{0,22}(?:ନାହିଁ|ନୁହେଁ|କରନ୍ତୁ ନାହିଁ)|(?:ନାହିଁ|ନୁହେଁ).{0,18}(?:ମଣିଷ|ପ୍ରତିନିଧି|ମ୍ୟାନେଜର|କର୍ମଚାରୀ)/u:/(?:ଆପଏଣ୍ଟମେଣ୍ଟ|ବୁକ|ସାକ୍ଷାତ|ନିଯୁକ୍ତି|କାର୍ଯ୍ୟକ୍ରମ).{0,22}(?:ନାହିଁ|ନୁହେଁ|ବାତିଲ)|(?:ନାହିଁ|ନୁହେଁ|ବାତିଲ).{0,18}(?:ଆପଏଣ୍ଟମେଣ୍ଟ|ବୁକ|ସାକ୍ଷାତ|ନିଯୁକ୍ତି|କାର୍ଯ୍ୟକ୍ରମ)/u;
  return en.test(t)||hi.test(t)||or.test(t);
 }
+// The demo can report an order's status but cannot cancel it. Apply this
+// to both rule-based routing and planner-selected lookups.
+function cancelsOrder(t){
+ return /\b(?:cancel|void)\s+(?:(?:my|the|this|that|demo)\s+)*(?:orders?\b|va\s*[- ]?\s*\d)|(?:ऑर्डर|आर्डर|ଅର୍ଡର|va\s*[- ]?\s*\d+)[^.!?;।]{0,32}(?:रद्द|ବାତିଲ)/u.test(t);
+}
+function reschedulesVisit(t){
+ if(/\breschedule\s+(?:(?:my|our|the|this|that|a)\s+)?visit\b/u.test(t))return true;
+ return /(?:कार्यक्रम[^.!?;।]{0,20}बदल|କାର୍ଯ୍ୟକ୍ରମ[^.!?;।]{0,20}ବଦଳ)/u.test(t)&&
+  !!(mentionsDay(t)||mentionsClock(t)||extractSlot(t));
+}
 export function inferIntent(text){const t=normalize(text);
+ if(cancelsOrder(t))return null;
  if(!negatesAction(t,'human_handoff')&&/\b(?:human|representative|supervisor|manager|live agent|real agent|person|handoff|hand off|escalate|transfer me|someone real)\b|मानव|इंसान|इन्सान|प्रतिनिधि|मैनेजर|अधिकारी|ମଣିଷ|ଲୋକଙ୍କ ସହ|ପ୍ରତିନିଧି|ମ୍ୟାନେଜର|କର୍ମଚାରୀ|ଅଧିକାରୀ/u.test(t))return 'human_handoff';
- if(!negatesAction(t,'appointment_booking')&&/\b(?:appointments?|reservations?|book(?:ing)?|schedule|meetings?|consultation)\b|अपॉइंटमेंट|अपॉइंटमेन्ट|नियुक्ति|बुकिंग|बुक कर|मुलाकात|समय तय|ଆପଏଣ୍ଟମେଣ୍ଟ|ଆପଏଣ୍ଟମେନ୍ଟ|ଆପଏଣ୍ଟମେଣ୍ଟ|ବୁକିଂ|ବୁକ କର|ସାକ୍ଷାତ|ନିଯୁକ୍ତି|ସମୟ ଧାର୍ଯ୍ୟ/u.test(t))return 'appointment_booking';
+ if(!negatesAction(t,'appointment_booking')&&(reschedulesVisit(t)||/\b(?:appointments?|reservations?|book(?:ing)?|schedule|meetings?|consultation)\b|अपॉइंटमेंट|अपॉइंटमेन्ट|नियुक्ति|बुकिंग|बुक कर|मुलाकात|समय तय|ଆପଏଣ୍ଟମେଣ୍ଟ|ଆପଏଣ୍ଟମେନ୍ଟ|ଆପଏଣ୍ଟମେଣ୍ଟ|ବୁକିଂ|ବୁକ କର|ସାକ୍ଷାତ|ନିଯୁକ୍ତି|ସମୟ ଧାର୍ଯ୍ୟ/u.test(t)))return 'appointment_booking';
  if(/\bva\s*[- ]?\s*100[123]\b|\b(?:track|tracking|where is|status of|order status|shipment status|has .* shipped|my parcel|my shipment)\b|ट्रैक|स्थिति|स्टेटस|कहाँ है|कहां है|ଭିତରେ କେଉଁଠି|କେଉଁଠି|ଟ୍ରାକ|ସ୍ଥିତି|ଷ୍ଟାଟସ/u.test(t))return 'order_tracking';
  if(findSupport(t)!=='general'||/\b(?:support|help|issue|broken|defective|problem|complaint|not working|damaged|trouble)\b|सहायता|सपोर्ट|समस्या|शिकायत|मदद|खराब|सहाय|ସହାୟତା|ସପୋର୍ଟ|ସମସ୍ୟା|ଅଭିଯୋଗ|ସାହାଯ୍ୟ|ଖରାପ/u.test(t))return 'customer_support';
  if(/\b(?:orders?|parcel|shipments?)\b|ऑर्डर|आर्डर|पार्सल|अर्डर|ଅର୍ଡର|ପାର୍ସଲ|ପାର୍ସେଲ/u.test(t))return 'order_tracking';
@@ -53,11 +93,43 @@ export function inferIntent(text){const t=normalize(text);
  return null;
 }
 function lastUsers(history){return Array.isArray(history)?history.filter(x=>x?.role==='user'&&typeof x.content==='string').slice(-3).reverse().map(x=>normalize(x.content)):[];}
-function contextualIntent(text,history){const latest=normalize(text),direct=inferIntent(latest);if(direct)return direct;
- if(!negatesAction(latest,'appointment_booking')&&(mentionsDay(latest)||mentionsClock(latest)||extractSlot(latest)||/^\s*(?:yes|okay|ok|please|sure|हाँ|हां|ठीक|ହଁ|ଠିକ)\s*[.!।]?$/u.test(latest))){for(const previous of lastUsers(history)){if(negatesAction(previous,'appointment_booking'))break;const purpose=inferIntent(previous);if(purpose)return purpose==='appointment_booking'?purpose:null;}}
+function contextualIntent(text,history){
+ const latest=normalize(text),direct=inferIntent(latest);
+ if(direct)return direct;
+ if(cancelsOrder(latest)||negatesAction(latest,'appointment_booking'))return null;
+ const assent=/^\s*(?:yes|okay|ok|please|sure|हाँ|हां|ठीक|ହଁ|ଠିକ)\s*[.!।]?$/u.test(latest);
+ if(!assent&&!mentionsDay(latest)&&!mentionsClock(latest)&&!extractSlot(latest))return null;
+ for(const previous of lastUsers(history)){
+  if(cancelsOrder(previous)||negatesAction(previous,'appointment_booking'))break;
+  const purpose=inferIntent(previous);
+  if(purpose)return purpose==='appointment_booking'?purpose:null;
+ }
  return null;
 }
-function contextFields(name,text,history){const latest=normalize(text),previous=lastUsers(history);const related=[];for(const p of previous){if((name==='appointment_booking'||name==='human_handoff')&&negatesAction(p,name))break;const type=inferIntent(p);if(type&&type!==name)break;related.push(p);if(type===name)break;}return [latest,...related]}
+function contextFields(name,text,history){
+ const fields=[normalize(text)];
+ for(const previous of lastUsers(history)){
+  if(cancelsOrder(previous))break;
+  if((name==='appointment_booking'||name==='human_handoff')&&negatesAction(previous,name))break;
+  const type=inferIntent(previous);
+  if(type&&type!==name)break;
+  fields.push(previous);
+  if(type===name)break;
+ }
+ return fields;
+}
+function trackingId(text,history){
+ // Only an explicit reference back to the same order may reuse a previous
+ // ID. Stop at the first new reference, even if it is missing or malformed.
+ for(const turn of [normalize(text),...lastUsers(history)]){
+  if(cancelsOrder(turn)||inferIntent(turn)!=='order_tracking')break;
+  const id=turn.match(/\bva\s*[- ]?\s*(\d+)\b(?![-_]\w)/u)?.[1];
+  if(id)return Object.hasOwn(ORDERS,'VA-'+id)?'VA-'+id:'unknown';
+  const refersBack=/(?:\b(?:it|that order|same order)(?: again| now| please)?[.!?\s]*$|इसे|उसी ऑर्डर|ସେହି ଅର୍ଡର|ଏହାକୁ)/u.test(turn);
+  if(!refersBack||/\d|\bva\b/u.test(turn))break;
+ }
+ return 'unknown';
+}
 export function validateIntent(value){if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==1||!Object.hasOwn(value,'name'))return null;return value.name==='none'||TOOL_NAMES.includes(value.name)?value.name:null;}
 export function validateArgs(name,args){if(!args||typeof args!=='object'||Array.isArray(args))return false;const keys=Object.keys(args);
  if(name==='appointment_booking')return keys.every(k=>['day','slot'].includes(k))&&(!Object.hasOwn(args,'day')||validDay(args.day))&&(!Object.hasOwn(args,'slot')||SLOTS.includes(args.slot));
@@ -77,7 +149,10 @@ export function executeTool(name,args){if(!validateArgs(name,args))throw new Typ
  if(name==='order_tracking')return {name,status:args.orderId==='unknown'?'needs_input':'read',args,result:args.orderId==='unknown'?'Use fictional order ID VA-1001, VA-1002 or VA-1003. Do not enter a real order number.':ORDERS[args.orderId],requiresConfirmation:false};
  return {name,status:'proposed',args,result:'Propose a fictional human handoff. Confirm locally to record it; no actual person or telephone is contacted.',requiresConfirmation:true};
 }
-export function resolveTool(name,text,history=[]){if(!TOOL_NAMES.includes(name))return null;const fields=contextFields(name,text,history);
+export function resolveTool(name,text,history=[]){
+ if(!TOOL_NAMES.includes(name)||cancelsOrder(normalize(text)))return null;
+ if(name==='order_tracking')return executeTool(name,{orderId:trackingId(text,history)});
+ const fields=contextFields(name,text,history);
  // For a side-effect-like proposal, require explicit user evidence of the
  // requested action (or an appointment date/time follow-up in context).
  if((name==='appointment_booking'||name==='human_handoff')&&contextualIntent(text,history)!==name)return null;
@@ -88,7 +163,6 @@ export function resolveTool(name,text,history=[]){if(!TOOL_NAMES.includes(name))
    const dayField=fields.find(mentionsDay),slotField=fields.find(x=>mentionsClock(x)||extractSlot(x));
    const day=dayField?extractDay(dayField):undefined,slot=slotField?extractSlot(slotField):undefined;args={...(day?{day}:{}),...(slot?{slot}:{})};
  }else if(name==='product_enquiry'){const product=fields.map(findProduct).find(p=>p!=='catalog')||'catalog';args={product};}
- else if(name==='order_tracking'){const candidate=fields.map(f=>f.match(/\bva\s*[- ]?\s*(\d+)\b/)?.[1]).find(Boolean);args={orderId:['1001','1002','1003'].includes(candidate)?'VA-'+candidate:'unknown'};}
  else if(name==='customer_support'){args={category:fields.map(findSupport).find(p=>p!=='general')||'general'};}
  else{args={channel:'sandbox'};}
  return executeTool(name,args);

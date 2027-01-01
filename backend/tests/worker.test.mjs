@@ -45,3 +45,68 @@ test('unsupported appointment corrections never reuse an older day or slot',()=>
  assert.equal(routeTool('tomorrow morning',[...history,{role:'user',content:'Cancel my appointment'}]),null);
  assert.equal(routeTool('Track VA-9999',[{role:'user',content:'Track VA-1001'}]).args.orderId,'unknown');
 });
+
+test('cancellations and rejected time suggestions cannot revive a prior booking',async()=>{
+ const history=[{role:'user',content:'Book an appointment tomorrow at 11:00'}];
+ for(const text of ['Cancel my booking','Stop booking appointments','No, not tomorrow morning','Please cancel it','Actually, cancel it','Never mind','बुकिंग रद्द करो','ବୁକିଂ ବାତିଲ କରନ୍ତୁ']){
+  assert.equal(routeTool(text,history),null,text);
+  const result=await selectTool({...base,text,history},async()=>({response:'{"name":"appointment_booking"}'}));
+  assert.equal(result.tool,null,text);
+  const cancelled=[...history,{role:'user',content:text}];
+  assert.equal(routeTool('Monday morning',cancelled),null,text);
+  assert.deepEqual(routeTool('Book an appointment',cancelled).args,{},text);
+ }
+ assert.equal(routeTool('Cancel my booking; what is the price of a charger?',history).name,'product_enquiry');
+});
+
+test('rescheduling visits uses validated fields and respects negation across languages',()=>{
+ for(const text of ['Reschedule my visit to Friday at 11:00','कार्यक्रम बदलकर शुक्रवार ११:०० बजे करें','କାର୍ଯ୍ୟକ୍ରମ ବଦଳାଇ ଶୁକ୍ରବାର ୧୧:୦୦ ରେ କରନ୍ତୁ']){
+  const proposal=routeTool(text);
+  assert.equal(proposal?.name,'appointment_booking',text);
+  assert.equal(proposal.status,'proposed');
+  assert.equal(proposal.requiresConfirmation,true);
+  assert.deepEqual(proposal.args,{day:'friday',slot:'11:00'});
+ }
+ for(const text of ['Do not reschedule my visit to Friday at 11:00','कार्यक्रम मत बदलो कल १०:०० बजे','କାର୍ଯ୍ୟକ୍ରମ ବଦଳାନ୍ତୁ ନାହିଁ କାଲି ୧୦:୦୦']){
+  assert.notEqual(routeTool(text)?.name,'appointment_booking',text);
+ }
+ assert.equal(routeTool('Reschedule my delivery for Friday at 11:00').name,'customer_support');
+});
+
+test('unsupported order cancellations do not become lookups, even if the planner suggests one',async()=>{
+ for(const text of ['Please cancel my order VA-1002','ऑर्डर VA-1002 रद्द कर दो','ମୋ ଅର୍ଡର VA-1002 ବାତିଲ କରନ୍ତୁ']){
+  assert.equal(routeTool(text),null,text);
+  for(const name of ['order_tracking','customer_support']){
+   const result=await selectTool({...base,text},async()=>({response:JSON.stringify({name})}));
+   assert.equal(result.tool,null,text);
+  }
+ }
+ assert.equal(routeTool('What is the refund policy?').name,'customer_support');
+ assert.equal(routeTool('Where is order VA-1003?').args.orderId,'VA-1003');
+});
+
+test('an invalid new order reference never borrows an older tracking ID',()=>{
+ const history=[{role:'user',content:'Track order VA-1002'}];
+ for(const text of ['Track order ABC','Track VA-1001-extra','Track order 9999','Track VA-ABC','Track another order','ऑर्डर १००५ ट्रैक करो','ଅର୍ଡର ୧୦୦୫ ଟ୍ରାକ କରନ୍ତୁ']){
+  const t=routeTool(text,history);
+  assert.equal(t?.status,'needs_input',text);
+  assert.deepEqual(t.args,{orderId:'unknown'},text);
+ }
+ assert.equal(routeTool('Track it again',history).args.orderId,'VA-1002');
+ assert.equal(routeTool('Track VA 1003 instead',history).args.orderId,'VA-1003');
+ assert.equal(routeTool('Track it again',[...history,{role:'user',content:'Track it'}]).args.orderId,'VA-1002');
+ assert.equal(routeTool('Track it again',[...history,{role:'user',content:'Track order ABC'}]).args.orderId,'unknown');
+});
+
+test('Hindi and Odia clock corrections do not fall back to a vague period or an old slot',()=>{
+ const history=[{role:'user',content:'Book tomorrow at 11:00'}];
+ for(const text of ['सुबह ९ बजे','सुबह नौ बजे','ସକାଳେ ନଅ ଟା','९ बजे','ସକାଳେ ୯ ଟା','୯ ଟା','सुबह १०:३० बजे','ସକାଳେ ୧୦:୩୦ ଟା']){
+  const t=routeTool(text,history);
+  assert.equal(t?.status,'needs_input',text);
+  assert.deepEqual(t.args,{day:'tomorrow'},text);
+ }
+ assert.deepEqual(routeTool('कल सुबह एक अपॉइंटमेंट बुक करो').args,{day:'tomorrow',slot:'morning'});
+ for(const [text,slot] of [['सुबह १० बजे','10:00'],['दोपहर २ बजे','14:00'],['दोपहर को तीन बजे','15:00'],['ସକାଳେ ଦଶଟା','10:00'],['ସକାଳେ ୧୧ ଟା','11:00'],['ଅପରାହ୍ନ ୩ ଟା','15:00']]){
+  assert.deepEqual(routeTool(text,history).args,{day:'tomorrow',slot},text);
+ }
+});
