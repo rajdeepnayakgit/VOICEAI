@@ -63,3 +63,14 @@ test('a cancellation clears the live sandbox proposal across subsequent voice tu
  assert.equal(session.ledger.pending,null);
  assert.deepEqual(session.ledger.records.map(r=>r.status),['declined']);
 });
+
+test('ambiguous appointment never presents a confirmation button through the actual controller',async()=>{
+ const {fetcher}=harness();
+ const session=new RealtimeSession({fetcher});
+ assert.equal(await session.send('Book tomorrow at 10:00 or 11:00',{consent:true}),true);
+ assert.equal(session.tools.at(-1).status,'needs_input');
+ assert.equal(session.ledger.pending,null);
+ assert.equal(session.confirm(true),null);
+ assert.equal(await session.send('11:00 instead',{consent:true}),true);
+ assert.deepEqual(session.ledger.pending.args,{day:'tomorrow',slot:'11:00'});
+});

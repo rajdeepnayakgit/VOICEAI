@@ -12,7 +12,12 @@ export function validDay(x){if(DAYS.includes(x))return true;if(typeof x!=='strin
 const LANG_DAY=[['today',/\btoday\b|आज|ଆଜି/u],['tomorrow',/\btomorrow\b|कल|ଆସନ୍ତାକାଲି|କାଲି/u],['monday',/\bmonday\b|सोमवार|ସୋମବାର/u],['tuesday',/\btuesday\b|मंगलवार|ମଙ୍ଗଳବାର/u],['wednesday',/\bwednesday\b|बुधवार|ବୁଧବାର/u],['thursday',/\bthursday\b|गुरुवार|ବୃହସ୍ପତିବାର/u],['friday',/\bfriday\b|शुक्रवार|ଶୁକ୍ରବାର/u],['saturday',/\bsaturday\b|शनिवार|ଶନିବାର/u]];
 const DATE_REFERENCE=/\b20\d{2}-\d{1,2}-\d{1,2}\b/u;
 const UNSUPPORTED_DAY=/\bsunday\b|रविवार|ରବିବାର/u;
-function extractDay(t){const found=t.match(DATE_REFERENCE)?.[0];if(found)return validDay(found)?found:undefined;if(UNSUPPORTED_DAY.test(t))return undefined;return LANG_DAY.find(([,pattern])=>pattern.test(t))?.[0]}
+function extractDay(t){
+ const days=[...new Set([...t.matchAll(/\b20\d{2}-\d{1,2}-\d{1,2}\b/gu)].map(m=>m[0]))];
+ for(const [day,pattern] of LANG_DAY)if(pattern.test(t))days.push(day);
+ if(UNSUPPORTED_DAY.test(t)||days.length!==1)return undefined;
+ return validDay(days[0])?days[0]:undefined;
+}
 function mentionsDay(t){return DATE_REFERENCE.test(t)||UNSUPPORTED_DAY.test(t)||LANG_DAY.some(([,pattern])=>pattern.test(t))}
 const CLOCK_REFERENCE=/\b\d{1,2}:\d{2}\b/u;
 const MERIDIEM_REFERENCE=/\b\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)\b/u;
@@ -35,7 +40,16 @@ function clockSlot(hour,minute,pm){
  const value=String(hour%12+(pm?12:0)).padStart(2,'0')+':00';
  return SLOTS.includes(value)?value:undefined;
 }
+const PERIODS=[['morning',/\b(?:morning|forenoon)\b|सुबह|सवेरे|ସକାଳ/u],['afternoon',/\b(?:afternoon|noon)\b|दोपहर|ମଧ୍ୟାହ୍ନ|ଅପରାହ୍ନ|ଦିପହର/u],['evening',/\bevening\b|शाम|ସନ୍ଧ୍ୟା/u]];
+function mentionsSlot(t){return mentionsClock(t)||PERIODS.some(([,pattern])=>pattern.test(t));}
 function extractSlot(t){
+ if(PERIODS.filter(([,pattern])=>pattern.test(t)).length>1)return undefined;
+ // Several explicit clock choices cannot be represented by one sandbox slot.
+ // Do not propose one arbitrarily, even if all the choices are supported.
+ const clocks=t.match(/\b(?:at |around )?\d{1,2}(?::\d{2}(?:\s*[ap]\.?m\.?)?|\s*[ap]\.?m\.?)\b/gu)||[];
+ if(clocks.length>1)return undefined;
+ const localHours=[...t.matchAll(new RegExp(LOCAL_HOUR_UNIT.source,'gu'))];
+ if(localHours.length>1)return undefined;
  // Exact clock values outrank vague periods. Unsupported explicit time
  // must not degrade into "morning" or silently recover an older slot.
  const meridiem=t.match(/\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?\b/u);
@@ -98,7 +112,7 @@ function contextualIntent(text,history){
  if(direct)return direct;
  if(cancelsOrder(latest)||negatesAction(latest,'appointment_booking'))return null;
  const assent=/^\s*(?:yes|okay|ok|please|sure|हाँ|हां|ठीक|ହଁ|ଠିକ)\s*[.!।]?$/u.test(latest);
- if(!assent&&!mentionsDay(latest)&&!mentionsClock(latest)&&!extractSlot(latest))return null;
+ if(!assent&&!mentionsDay(latest)&&!mentionsSlot(latest))return null;
  for(const previous of lastUsers(history)){
   if(cancelsOrder(previous)||negatesAction(previous,'appointment_booking'))break;
   const purpose=inferIntent(previous);
@@ -123,8 +137,11 @@ function trackingId(text,history){
  // ID. Stop at the first new reference, even if it is missing or malformed.
  for(const turn of [normalize(text),...lastUsers(history)]){
   if(cancelsOrder(turn)||inferIntent(turn)!=='order_tracking')break;
-  const id=turn.match(/\bva\s*[- ]?\s*(\d+)\b(?![-_]\w)/u)?.[1];
-  if(id)return Object.hasOwn(ORDERS,'VA-'+id)?'VA-'+id:'unknown';
+  const references=[...turn.matchAll(/\bva\s*[- ]?\s*(\d+)\b(?![-_]\w|[.,]\d)/gu)];
+  // A malformed suffix, or two different explicit order references, is not
+  // a valid single-order lookup. Periods ending a sentence remain allowed.
+  const mentions=[...turn.matchAll(/\bva(?=\s*[- ]?\s*(?:\d|[a-z]))/gu)];
+  if(mentions.length)return references.length===1&&mentions.length===1&&Object.hasOwn(ORDERS,'VA-'+references[0][1])?'VA-'+references[0][1]:'unknown';
   const refersBack=/(?:\b(?:it|that order|same order)(?: again| now| please)?[.!?\s]*$|इसे|उसी ऑर्डर|ସେହି ଅର୍ଡର|ଏହାକୁ)/u.test(turn);
   if(!refersBack||/\d|\bva\b/u.test(turn))break;
  }
@@ -160,7 +177,7 @@ export function resolveTool(name,text,history=[]){
  if(name==='appointment_booking'){
    // A new but invalid date/time is still a correction: stop at that field
    // instead of borrowing a previously valid value behind the user's back.
-   const dayField=fields.find(mentionsDay),slotField=fields.find(x=>mentionsClock(x)||extractSlot(x));
+   const dayField=fields.find(mentionsDay),slotField=fields.find(mentionsSlot);
    const day=dayField?extractDay(dayField):undefined,slot=slotField?extractSlot(slotField):undefined;args={...(day?{day}:{}),...(slot?{slot}:{})};
  }else if(name==='product_enquiry'){const product=fields.map(findProduct).find(p=>p!=='catalog')||'catalog';args={product};}
  else if(name==='customer_support'){args={category:fields.map(findSupport).find(p=>p!=='general')||'general'};}

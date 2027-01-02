@@ -110,3 +110,26 @@ test('Hindi and Odia clock corrections do not fall back to a vague period or an 
   assert.deepEqual(routeTool(text,history).args,{day:'tomorrow',slot},text);
  }
 });
+
+test('ambiguous appointment choices ask for one day or time instead of silently picking the first',()=>{
+ for(const [text,args] of [
+  ['Book an appointment Monday or Tuesday morning',{slot:'morning'}],
+  ['Book appointment 2027-01-04 or 2027-01-05 at 10:00',{slot:'10:00'}],
+  ['Book an appointment tomorrow at 10:00 or 11:00',{day:'tomorrow'}],
+  ['Book tomorrow at 10 am or 11 am',{day:'tomorrow'}],
+  ['Book tomorrow morning or afternoon',{day:'tomorrow'}],
+  ['कल सुबह १० बजे या ११ बजे बुकिंग करें',{day:'tomorrow'}]
+ ]){
+  const tool=routeTool(text);assert.deepEqual(tool.args,args,text);
+  assert.equal(tool.status,'needs_input',text);assert.equal(tool.requiresConfirmation,false,text);
+ }
+ const t=routeTool('Morning or afternoon instead',[{role:'user',content:'Book tomorrow at 11:00'}]);
+ assert.deepEqual(t.args,{day:'tomorrow'});assert.equal(t.status,'needs_input');
+});
+
+test('decimal-like malformed and multiple order identifiers require clarification',()=>{
+ for(const text of ['Track VA-1001.5','Track VA-1001,5','Track VA-1001 and VA-1002','Track VA-1001 and VA-9999','Track VA-1001 or VA-ABC']){
+  assert.deepEqual(routeTool(text).args,{orderId:'unknown'},text);
+ }
+ assert.deepEqual(routeTool('Track VA-1001.').args,{orderId:'VA-1001'});
+});
